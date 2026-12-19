@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本語教育 資金・政策ウォッチ</title>
+  <link rel="icon" type="image/png" href="images/nihongogogogo3.png">
+  <link rel="apple-touch-icon" href="images/nihongogogogo3.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --pink: #F4C6C3;
+      --green: #A2D5AB;
+      --cream: #F9F7F0;
+      --blue: #A7D8F0;
+      --yellow: #FCE77C;
+      --coral: #F8AFA6;
+      --header: #A7D8F0;
+      --bg: var(--cream);
+      --ink: #253036;
+      --muted: #687276;
+      --line: #ded7c7;
+      --paper: #fffdf8;
+      --soft: var(--yellow);
+      --accent: #2d6f7d;
+      --accent-2: #8d4b43;
+      --danger: #b8392f;
+      --warning: #866500;
+      --good: #236d3a;
+      --proposal: var(--coral);
+      --education: var(--blue);
+      --visa: var(--green);
+      --other: var(--yellow);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Crect width='112' height='112' fill='%23F9F7F0'/%3E%3Crect x='0' y='0' width='56' height='56' fill='%23A7D8F0' fill-opacity='.18'/%3E%3Crect x='56' y='0' width='56' height='56' fill='%23FCE77C' fill-opacity='.18'/%3E%3Crect x='0' y='56' width='56' height='56' fill='%23A2D5AB' fill-opacity='.16'/%3E%3Crect x='56' y='56' width='56' height='56' fill='%23F4C6C3' fill-opacity='.18'/%3E%3C/svg%3E");
+      background-size: 112px 112px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      padding: 56px 20px 40px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(rgba(249, 247, 240, 0.5), rgba(249, 247, 240, 0.62)),
+        url("images/nihongogogogo4.png") center / cover no-repeat,
+        var(--header);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      overflow: hidden;
+    }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto 56px; }
+    .top { width: min(1120px, calc(100% - 32px)); margin: 0 auto; position: relative; z-index: 1; }
+    h1 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: 0; }
+    h2 { margin: 28px 0 12px; font-size: 20px; letter-spacing: 0; }
+    .meta { color: var(--muted); margin: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+    .stat {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      border: 2px solid var(--blue);
+      background: rgba(255, 253, 246, 0.4);
+      border-radius: 50%;
+    }
+    .stat:nth-child(2) { border-color: var(--coral); }
+    .stat:nth-child(3) { border-color: var(--green); }
+    .stat:nth-child(4) { border-color: var(--yellow); }
+    .stat:nth-child(5) { border-color: var(--pink); }
+    .stat:nth-child(6) { border-color: var(--blue); }
+    .stat strong { display: block; font-size: 23px; color: var(--accent); line-height: 1.2; }
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 10px;
+      margin: 18px 0 0;
+      align-items: center;
+    }
+    .search {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 12px;
+      font: inherit;
+      background: var(--paper);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .filter {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      height: 36px;
+      padding: 0 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+    .filter.active { background: var(--coral); color: #8d2f25; border-color: var(--coral); font-weight: 700; }
+    .ai-toggle-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .reload {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-left: 8px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .reload:active { transform: translateY(1px); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .list { display: grid; gap: 10px; }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      min-width: 0;
+      box-shadow: 0 1px 0 rgba(20, 30, 20, 0.04);
+    }
+    article.urgent { border-left: 4px solid var(--danger); }
+    article.expired { opacity: 0.68; }
+    article.expired-recent { opacity: 1; }
+    article.expired-old[hidden] { display: none; }
+    article.cat-proposal { border-top: 4px solid var(--proposal); }
+    article.cat-education { border-top: 4px solid var(--education); }
+    article.cat-visa { border-top: 4px solid var(--visa); }
+    article.cat-other { border-top: 4px solid var(--other); }
+    a { color: #064f85; text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; word-break: break-word; }
+    .title { font-weight: 700; font-size: 15px; margin: 0 0 8px; overflow-wrap: anywhere; }
+    .item-meta { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; align-items: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: #f8faf7;
+      color: var(--muted);
+    }
+    .badge.deadline { color: #25556a; background: rgba(167, 216, 240, 0.35); border-color: var(--blue); }
+    .badge.urgent { color: var(--danger); background: rgba(248, 175, 166, 0.32); border-color: var(--coral); }
+    .badge.soon { color: var(--warning); background: rgba(252, 231, 124, 0.44); border-color: var(--yellow); }
+    .badge.expired-recent { color: #7d3b00; background: rgba(244, 198, 195, 0.36); border-color: var(--pink); }
+    .badge.expired { color: #66616a; background: #f1eef2; border-color: #d7cedb; }
+    .badge.cat-proposal { color: #8d352b; background: rgba(248, 175, 166, 0.34); border-color: var(--coral); }
+    .badge.cat-education { color: #25556a; background: rgba(167, 216, 240, 0.36); border-color: var(--blue); }
+    .badge.cat-visa { color: #286337; background: rgba(162, 213, 171, 0.38); border-color: var(--green); }
+    .badge.cat-other { color: #6f5a00; background: rgba(252, 231, 124, 0.46); border-color: var(--yellow); }
+    .badge.country { color: #4b3b7a; background: rgba(244, 198, 195, 0.42); border-color: var(--pink); font-weight: 700; }
+    .badge.new { color: #8d2f25; background: rgba(248, 175, 166, 0.5); border-color: var(--coral); font-weight: 700; }
+    .badge.amount { color: #236d3a; background: rgba(162, 213, 171, 0.38); border-color: var(--green); font-weight: 700; }
+    .badge.dead { color: var(--danger); background: rgba(184, 57, 47, 0.08); border-color: var(--danger); font-weight: 700; }
+    .angle { margin: 8px 0 0; font-size: 13px; color: #315b35; border-top: 1px solid var(--line); padding-top: 8px; }
+    .summary { color: #3c4043; font-size: 13px; margin: 8px 0 0; overflow-wrap: anywhere; }
+    .ai-summary { color: #2f3a3f; font-size: 13px; margin: 0 0 8px; padding: 6px 8px; background: rgba(167, 216, 240, 0.16); border-left: 3px solid var(--blue); border-radius: 4px; overflow-wrap: anywhere; }
+    .ai-label { display: inline-block; font-size: 11px; font-weight: 700; color: #25556a; border: 1px solid var(--blue); border-radius: 999px; padding: 0 6px; margin-right: 6px; background: var(--paper); white-space: nowrap; }
+    .badge.rel-high { color: #236d3a; background: rgba(162, 213, 171, 0.38); border-color: var(--green); }
+    .badge.rel-mid { color: #25556a; background: rgba(167, 216, 240, 0.30); border-color: var(--blue); }
+    .badge.rel-low { color: #66616a; background: #f1eef2; border-color: #d7cedb; }
+    .badge.rel-none { color: #66616a; background: #f1eef2; border-color: #d7cedb; text-decoration: line-through; }
+    .related { color: var(--muted); font-size: 12px; margin: 8px 0 0; overflow-wrap: anywhere; }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin: 2px 4px 2px 0;
+      font-size: 12px;
+      color: var(--accent-2);
+      background: rgba(249, 247, 240, 0.86);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-top: 28px;
+    }
+    .section-head h2 { margin: 0 0 12px; }
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .section-dot.cat-proposal { background: var(--proposal); }
+    .section-dot.cat-education { background: var(--education); }
+    .section-dot.cat-visa { background: var(--visa); }
+    .section-dot.cat-other { background: var(--other); }
+    .count { color: var(--muted); font-size: 13px; }
+    .empty { color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 34px; }
+    .health-problems { color: var(--warning); font-size: 12px; margin: 4px 0 10px; padding-left: 18px; }
+    @media (max-width: 720px) {
+      header {
+        position: static;
+        padding: 24px 16px calc(min(52vw, 240px) + 64px);
+        background:
+          linear-gradient(rgba(249, 247, 240, 0.30), rgba(249, 247, 240, 0.42)),
+          url("images/nihongogogogo4.png") bottom center / contain no-repeat,
+          var(--header);
+      }
+      main { width: calc(100% - 24px); }
+      .top { width: calc(100% - 24px); }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+      .stat { padding: 6px 4px; font-size: 12px; line-height: 1.35; text-align: center; }
+      .stat strong { font-size: 25px; margin-bottom: 2px; }
+      .controls { grid-template-columns: 1fr; }
+      .search { height: 44px; font-size: 16px; }
+      .filters { justify-content: flex-start; }
+      .ai-toggle-row { justify-content: flex-start; }
+      .filter { min-height: 40px; padding: 0 14px; font-size: 14px; }
+      .grid { grid-template-columns: 1fr; }
+      article { padding: 15px; }
+      .title { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <h1>日本語教育<br>資金・政策ウォッチ</h1>
+      <p class="meta">最終更新: 2026-12-19 10:56:40 JST / 対象期間: 直近14日
+        <button class="reload" id="reload" type="button" title="最新の公開データを読み込み直します">🔄 最新に更新</button>
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>118</strong>表示件数</div>
+        <div class="stat"><strong>6</strong>公募・補助金</div>
+        <div class="stat"><strong>7</strong>新鮮ニュース</div>
+        <div class="stat"><strong>3</strong>締切検出</div>
+        <div class="stat"><strong>0</strong>締切30日以内</div>
+        <div class="stat"><strong>0</strong>終了直後</div>
+      </div>
+      <div class="controls">
+        <input class="search" id="search" type="search" placeholder="キーワード、自治体名、制度名で検索">
+        <div class="filters" aria-label="表示フィルター">
+          <button class="filter active" data-filter="all">すべて</button>
+          <button class="filter" data-filter="new">新鮮ニュース</button>
+          <button class="filter" data-filter="deadline">締切あり</button>
+          <button class="filter" data-filter="urgent">締切30日以内</button>
+          <button class="filter" data-filter="expired">終了案件</button>
+          <button class="filter" data-filter="公募・補助金・プロポーザル">公募</button>
+          <button class="filter" data-filter="ニュース（日本語教育）">日本語教育</button>
+          <button class="filter" data-filter="ニュース（外国人・ビザ）">外国人・ビザ</button>
+          <button class="filter" data-filter="その他">その他</button>
+        </div>
+      </div>
+      
+    </div>
+  </header>
+  <main>
+    <div class="section-head"><h2 class="section-title"><span class="section-dot cat-proposal"></span>公募・補助金・プロポーザル</h2><span class="count">6件</span></div>
+<div class="list">
+<article class="cat-proposal" data-category="公募・補助金・プロポーザル" data-deadline="true" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="神奈川県高度外国人材受入支援補助金 神奈川 外国人材活用支援  公募・補助金・プロポーザル source page: https://www.kipc.or.jp/business-support/productivity/foreign-talent/ / 本補助金は、在留資格認定の状況などにより、交付を受けられない場合があります。 / （チラシ）高度外国人材の受入れに関する補助金を利用していますか（pdf：433kb） 【モデルケース】（pdf：147kb） 申請する方の想定されるスケジュールです。 / 神奈川県高度外国人材受入支援補助金 神奈川県高度外国人材受入支援補助金のページです 1 神奈川県高度外国人材受入支援補助金とは 中小企業の高度外国人材(技術・人文知識・国際業務又は高度専門職)の採用手続きに係る初期経費に対する補助金です。 / るか判定の参考としてください。 2 公募期間 令和8年4月1日（水曜日）から令和9年2月12日（金曜日）まで （注記）申請は先着順で受け付け、予算額に達した時点で受付を終了します。 3 要綱・手引き 1 要綱（pdf：437 / 金額: 上限50万円 神奈川県が、中小企業による高度外国人材（技術・人文知識・国際業務または高度専門職）の採用手続きにかかる初期経費を補助する制度。1人当たり補助対象経費の3分の1以内（上限50万円）で、公募期間は令和8年4月1日から令和9年2月12日までだが、先着順で予算額に達し次第終了する。 公募 補助金 補助 外国人材 在留資格 ">
+  <p class="title"><a href="https://www.pref.kanagawa.jp/docs/z4r/jinkaku_subsidy.html" target="_blank" rel="noopener noreferrer">神奈川県高度外国人材受入支援補助金</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>神奈川県が、中小企業による高度外国人材（技術・人文知識・国際業務または高度専門職）の採用手続きにかかる初期経費を補助する制度。1人当たり補助対象経費の3分の1以内（上限50万円）で、公募期間は令和8年4月1日から令和9年2月12日までだが、先着順で予算額に達し次第終了する。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-proposal">公募・補助金・プロポーザル</span>
+    
+    <span class="badge">スコア 19</span>
+    <span class="badge deadline">締切 2027-02-12 あと55日</span>
+    <span class="badge amount">上限50万円</span>
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: 神奈川 外国人材活用支援 / 公開日: 日付不明 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">公募</span><span class="tag">補助金</span><span class="tag">補助</span><span class="tag">外国人材</span><span class="tag">在留資格</span></div>
+  <p class="summary">Source page: <a href="https://www.kipc.or.jp/business-support/productivity/foreign-talent/" target="_blank" rel="noopener noreferrer">https://www.kipc.or.jp/business-support/productivity/foreign-talent/</a> / 本補助金は、在留資格認定の状況などにより、交付を受けられない場合があります。 / （チラシ）高度外国人材の受入れに関する補助金を利用していますか（PDF：433KB） 【モデルケース】（PD…</p>
+  
+  <p class="summary">次アクション: 対象者、予算規模、Nihongo Catch! の提案余地を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: Nihongo Catch! を、来日前・入学前の日本語力底上げ、確認テスト、学習ログ可視化を含む運用パッケージとして提案できる可能性があります。</p>
+  <p class="angle"><span class="ai-label">AI</span>営業の切り口: 補助対象は中小企業による高度外国人材の採用初期経費で日本語講習そのものは対象外とみられるため、直接応募ではなく、県内の受入企業や登録支援機関に制度を案内しつつ、採用後の日本語学習支援としてNihongo Catch!を提案する形が現実的。</p>
+</article>
+
+
+<article class="cat-proposal" data-category="公募・補助金・プロポーザル" data-deadline="true" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="岐阜県外国人介護人材日本語学習支援事業費補助金 岐阜県 介護人材日本語補助金  公募・補助金・プロポーザル source page: https://www.pref.gifu.lg.jp/page/131091.html / 1.事業概要 介護職種の外国人技能実習生又は介護分野における特定技能外国人（以下、「外国人介護人材」という。 / 4.補助対象経費 介護事業者が負担する外国人介護人材の日本語学習にかかる経費 ※詳細は「岐阜県外国人介護人材日本語学習支援事業費補助金交付要綱」をご確認ください。 / ※交付決定後に実施した事業、かつ支払ったものが補助対象となります。 / 報告 補助事業の完了後、「事業完了の日から起算して30日を経過する日」又は「令和9年4月9日（金曜日）」のいずれかの早い日までに、以下の書類をすべて揃えて実績報告書を提出してください。 郵送又はメールにてご提出いただけますが / 金額: 補助率2分の1 岐阜県が、外国人介護人材（介護職種の技能実習生・介護分野の特定技能外国人）を受け入れる県内の介護事業者に対し、日本語学習にかかる経費の2分の1を補助する。上限は1人15万円・1事業所30万円で、申請受付は2026年4月1日から11月13日まで（予算上限に達し次第終了）。 補助金 補助 外国人介護人材 介護人材 特定技能 技能実習 ">
+  <p class="title"><a href="https://www.pref.gifu.lg.jp/page/131091.html" target="_blank" rel="noopener noreferrer">岐阜県外国人介護人材日本語学習支援事業費補助金</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>岐阜県が、外国人介護人材（介護職種の技能実習生・介護分野の特定技能外国人）を受け入れる県内の介護事業者に対し、日本語学習にかかる経費の2分の1を補助する。上限は1人15万円・1事業所30万円で、申請受付は2026年4月1日から11月13日まで（予算上限に達し次第終了）。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-proposal">公募・補助金・プロポーザル</span>
+    
+    <span class="badge">スコア 22</span>
+    <span class="badge deadline">締切 2027-04-09 あと111日</span>
+    <span class="badge amount">補助率2分の1</span>
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: 岐阜県 介護人材日本語補助金 / 公開日: 2026-04-01 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">補助金</span><span class="tag">補助</span><span class="tag">外国人介護人材</span><span class="tag">介護人材</span><span class="tag">特定技能</span><span class="tag">技能実習</span></div>
+  <p class="summary">Source page: <a href="https://www.pref.gifu.lg.jp/page/131091.html" target="_blank" rel="noopener noreferrer">https://www.pref.gifu.lg.jp/page/131091.html</a> / 1.事業概要 介護職種の外国人技能実習生又は介護分野における特定技能外国人（以下、「外国人介護人材」という。 / 4.補助対象経費 介護事業者が負担する外国人介護人材の日本語学習にかかる経費 ※詳細は「岐阜県外国人介護人材日本語学習支援事…</p>
+  
+  <p class="summary">次アクション: 対象者、予算規模、Nihongo Catch! の提案余地を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: Nihongo Catch! を、来日前・入学前の日本語力底上げ、確認テスト、学習ログ可視化を含む運用パッケージとして提案できる可能性があります。</p>
+  <p class="angle"><span class="ai-label">AI</span>営業の切り口: 補助対象は受入れ介護事業者の日本語学習費のため、Nihongo Catch!を県内の介護事業者へ日本語学習手段として提案し、補助金を活用した導入（1人15万円・半額補助）を後押しする形が狙える。</p>
+</article>
+
+
+<article class="cat-proposal" data-category="公募・補助金・プロポーザル" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="外国人を雇うと補助金はいくら？「毎月72万円」は誤り｜2026年最新の助成金7制度と在留資格の注意点 google news: 日本語教育 補助金  公募・補助金・プロポーザル 掲載元: 補助金ポータル 外国人を雇用する事業主が活用できる助成金を2026年度版として5つ紹介し、雇用前に確認すべき在留資格や届出、違反時の罰則もあわせて解説する内容。 補助金 補助 助成 在留資格 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzeDhCRlZuUjB3MkxLTG9ISHVqYWRoS0E3M0tRMUN1STk0UUxmeHZjYk04OHB3V1hrVE9sekRMWVZyMVNUTVlYZW9OMTVVcG82N0dfUDJYMjQwbWc?oc=5" target="_blank" rel="noopener noreferrer">外国人を雇うと補助金はいくら？「毎月72万円」は誤り｜2026年最新の助成金7制度と在留資格の注意点</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>外国人を雇用する事業主が活用できる助成金を2026年度版として5つ紹介し、雇用前に確認すべき在留資格や届出、違反時の罰則もあわせて解説する内容。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-proposal">公募・補助金・プロポーザル</span>
+    
+    <span class="badge">スコア 16</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-11-27 / ページ反映日: 2026-12-10</p>
+  <div><span class="tag">補助金</span><span class="tag">補助</span><span class="tag">助成</span><span class="tag">在留資格</span></div>
+  <p class="summary">掲載元: 補助金ポータル</p>
+  
+  <p class="summary">次アクション: 対象者、予算規模、Nihongo Catch! の提案余地を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: Nihongo Catch! を、来日前・入学前の日本語力底上げ、確認テスト、学習ログ可視化を含む運用パッケージとして提案できる可能性があります。</p>
+  <p class="angle"><span class="ai-label">AI</span>営業の切り口: 助成金を使う受入企業向けに、外国人従業員向けの日本語講習を組み合わせて Nihongo Catch! を提案できそう。</p>
+</article>
+
+
+<article class="cat-proposal" data-category="公募・補助金・プロポーザル" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="【追加募集】令和８年度外国人介護人材雇用緊急対策補助金（旧：外国人介護人材雇用インセンティブ補助金）について google news: 福岡県 外国人介護人材 補助金  公募・補助金・プロポーザル 掲載元: 大分県ホームページ 大分県が令和8年度の外国人介護人材雇用緊急対策補助金（旧：外国人介護人材雇用インセンティブ補助金）の追加募集を行う。外国人介護人材を雇用する事業者向けの補助制度。 補助金 補助 外国人介護人材 介護人材 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9WWW5Fdnd2Rk9NUEpLaGhQTjZ3SVFSNUxGc25tbkF3RFlYWlpDTXN5N3hmUnpoV3k5cEZtTThReGhPeWdnaV9hdE5HcTdrYWRNTU9lTTE2NTdJOFpFR0pRdV9HNzRHd2w2R0JSeUJpUk5tX0QwaVRqVA?oc=5" target="_blank" rel="noopener noreferrer">【追加募集】令和８年度外国人介護人材雇用緊急対策補助金（旧：外国人介護人材雇用インセンティブ補助金）について</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>大分県が令和8年度の外国人介護人材雇用緊急対策補助金（旧：外国人介護人材雇用インセンティブ補助金）の追加募集を行う。外国人介護人材を雇用する事業者向けの補助制度。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-proposal">公募・補助金・プロポーザル</span>
+    
+    <span class="badge">スコア 15</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 福岡県 外国人介護人材 補助金 / 公開日: 2026-11-27 / ページ反映日: 2026-12-09</p>
+  <div><span class="tag">補助金</span><span class="tag">補助</span><span class="tag">外国人介護人材</span><span class="tag">介護人材</span></div>
+  <p class="summary">掲載元: 大分県ホームページ</p>
+  
+  <p class="summary">次アクション: 対象者、予算規模、Nihongo Catch! の提案余地を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: Nihongo Catch! を、来日前・入学前の日本語力底上げ、確認テスト、学習ログ可視化を含む運用パッケージとして提案できる可能性があります。</p>
+  <p class="angle"><span class="ai-label">AI</span>営業の切り口: 補助対象となる介護事業者や登録支援機関に、外国人介護職員向けの日本語学習サービスNihongo Catch!を紹介し、補助金活用とあわせた導入提案ができそう。</p>
+</article>
+
+
+<article class="cat-proposal" data-category="公募・補助金・プロポーザル" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="令和８年度福岡県外国人介護人材確保強化事業費補助金 福岡県 外国人介護補助金  公募・補助金・プロポーザル source page: https://www.pref.fukuoka.lg.jp/contents/kakuhokyoka.html / 5 補助対象経費 法人グループが行う、以下の事業とする。 / 採択に当たっては、高齢者地域包括ケア推進課において、応募要件に該当する旨を確認した後、「事業者選定委員会」が福岡県外国人介護人材確保強化事業費補助金事業者選定要領の審査基準に基づき、申請書等の審査を行い、選定する。 / 補助事業概要（補助金の申請受付は終了しました） 外国人介護人材を確保する観点から、海外現地での働きかけを強化し、海外現地の学校との連携を強化するなど、現地での人材確保に資する取組に対して支援を行うことで、外国人介護人材の受入促進を図るた… / 金額: 上限500万円・補助率10分の10 福岡県が、県内で外国人介護人材を受け入れる（予定を含む）介護事業所・施設を運営する、4法人以上で構成する法人グループ向けに実施する補助金。海外現地の学校との連携や説明会開催、介護の日本語学習支援などに補助率10分の10・上限500万円で支援し、申請受付は令和8年8月3日で終了している。 補助金 補助 外国人介護人材 介護人材 ">
+  <p class="title"><a href="https://www.pref.fukuoka.lg.jp/contents/kakuhokyoka.html" target="_blank" rel="noopener noreferrer">令和８年度福岡県外国人介護人材確保強化事業費補助金</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>福岡県が、県内で外国人介護人材を受け入れる（予定を含む）介護事業所・施設を運営する、4法人以上で構成する法人グループ向けに実施する補助金。海外現地の学校との連携や説明会開催、介護の日本語学習支援などに補助率10分の10・上限500万円で支援し、申請受付は令和8年8月3日で終了している。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-proposal">公募・補助金・プロポーザル</span>
+    
+    <span class="badge">スコア 15</span>
+    <span class="badge">締切未検出</span>
+    <span class="badge amount">上限500万円・補助率10分の10</span>
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: 福岡県 外国人介護補助金 / 公開日: 2026-10-01 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">補助金</span><span class="tag">補助</span><span class="tag">外国人介護人材</span><span class="tag">介護人材</span></div>
+  <p class="summary">Source page: <a href="https://www.pref.fukuoka.lg.jp/contents/kakuhokyoka.html" target="_blank" rel="noopener noreferrer">https://www.pref.fukuoka.lg.jp/contents/kakuhokyoka.html</a> / 5 補助対象経費 法人グループが行う、以下の事業とする。 / 採択に当たっては、高齢者地域包括ケア推進課において、応募要件に該当する旨を確認した後、「事業者選定委員会」が福岡県外国人介護人材確保強化事業費補助金事業…</p>
+  
+  <p class="summary">次アクション: 対象者、予算規模、Nihongo Catch! の提案余地を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: Nihongo Catch! を、来日前・入学前の日本語力底上げ、確認テスト、学習ログ可視化を含む運用パッケージとして提案できる可能性があります。</p>
+  <p class="angle"><span class="ai-label">AI</span>営業の切り口: 補助対象に「海外現地での介護の日本語学習支援」が必須事業として含まれるため、Nihongo Catch!の介護日本語教材・オンライン講習を、法人グループ向けの現地学習支援メニューとして提案できる。受付は終了しているため、次年度の公募に備えて福岡県内の介護法人グループへ事前に働きかけたい。</p>
+</article>
+
+
+<article class="cat-proposal expired-old expired" data-category="公募・補助金・プロポーザル" data-deadline="true" data-urgent="false" data-expired="true" data-expired-old="true" data-new="false" data-dead="false" data-text="令和９年度マレーシア政府派遣留学生予備教育派遣教員の募集（退職教員対象）について 文部科学省 公募情報  公募・補助金・プロポーザル source page: https://www.mext.go.jp/b_menu/boshu/index.htm / この度、令和9年度の派遣教員について、高等学校等の教員として勤務し、退職をした方を対象として、以下のとおり募集を行います。 / 2 募集する教科及び採用予定人数 数学、物理、化学のいずれかを担当する者（各教科若干名） 3 応募要件 以下の要件全てを満たす者を対象とします。 / 【提出用フォーム】 令和9年度マレーシア派遣教員応募書類提出（公募） 【提出期限】 令和8年7月24日（金曜日）17時00分（厳守） なお、データでの御提出が出来ない場合は、応募書類一式を（3）の「応募書類提出先」まで御提出ください。 文部科学省が、令和9年度にマレーシア・マラヤ大学予備教育部へ派遣する数学・物理・化学の教員を、高等学校等を退職した方から募集する。派遣期間は令和9年4月から2年間で、応募書類の提出期限は令和8年7月24日17時（基本情報の入力期限は7月10日17時）。 公募 留学生 " hidden>
+  <p class="title"><a href="https://www.mext.go.jp/b_menu/boshu/detail/mext_00535.html" target="_blank" rel="noopener noreferrer">令和９年度マレーシア政府派遣留学生予備教育派遣教員の募集（退職教員対象）について</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>文部科学省が、令和9年度にマレーシア・マラヤ大学予備教育部へ派遣する数学・物理・化学の教員を、高等学校等を退職した方から募集する。派遣期間は令和9年4月から2年間で、応募書類の提出期限は令和8年7月24日17時（基本情報の入力期限は7月10日17時）。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-proposal">公募・補助金・プロポーザル</span>
+    
+    <span class="badge">スコア 7</span>
+    <span class="badge expired">終了案件 2026-07-24 148日前</span>
+    
+    <span class="badge rel-low">AI関連度 低</span>
+  </div>
+  <p class="item-meta">出典: 文部科学省 公募情報 / 公開日: 2026-06-03 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">公募</span><span class="tag">留学生</span></div>
+  <p class="summary">Source page: <a href="https://www.mext.go.jp/b_menu/boshu/index.htm" target="_blank" rel="noopener noreferrer">https://www.mext.go.jp/b_menu/boshu/index.htm</a> / この度、令和9年度の派遣教員について、高等学校等の教員として勤務し、退職をした方を対象として、以下のとおり募集を行います。 / 2 募集する教科及び採用予定人数 数学、物理、化学のいずれかを担当する者（各教科若干名） 3 応募要件 以下…</p>
+  
+  <p class="summary">次アクション: 通常一覧からは外し、次年度や類似公募の参考情報として保管</p>
+  <p class="angle">Nihongo Catch! 提案切り口: Nihongo Catch! を、来日前・入学前の日本語力底上げ、確認テスト、学習ログ可視化を含む運用パッケージとして提案できる可能性があります。</p>
+  <p class="angle"><span class="ai-label">AI</span>営業の切り口: 高校退職教員個人を対象とした教員派遣の募集で、日本語教育サービス事業者としての応募や提案の余地は乏しいため、営業上の対応は不要。</p>
+</article>
+</div><div class="section-head"><h2 class="section-title"><span class="section-dot cat-education"></span>ニュース（日本語教育）</h2><span class="count">17件</span></div>
+<div class="list">
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="認定日本語教育機関の申請手引き、文科省が12/10更新…変更点は？ google news: 認定日本語教育機関 補助金  ニュース（日本語教育） 掲載元: au webポータル 文部科学省が認定日本語教育機関の申請手引きを12月10日に更新した。認定を目指す日本語教育機関に関わる内容で、変更点が焦点となっている。 日本語教育 認定日本語教育機関 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE16YU5QaDVfRi01TWFxNmRScy01ZEF5RE02a3Z6OGZyNk51dGpHVzMyQjNOQ09vbjdIVWdvY0xXVUZmQjV2Nmx1cXl0WUMya1ZRMTFtSXNnQk4yYnloLTZGdDhjWjNqdw?oc=5" target="_blank" rel="noopener noreferrer">認定日本語教育機関の申請手引き、文科省が12/10更新…変更点は？</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>文部科学省が認定日本語教育機関の申請手引きを12月10日に更新した。認定を目指す日本語教育機関に関わる内容で、変更点が焦点となっている。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 10</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 認定日本語教育機関 補助金 / 公開日: 2026-12-11 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span><span class="tag">認定日本語教育機関</span></div>
+  <p class="summary">掲載元: au Webポータル</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="首都圏の日本語学校の約6割が「地方進学・就職を検討する留学生が増加」と回答 背景には都市部での進学・就職をめぐる厳しい競争も｜infoseekニュース google news: 認定日本語教育機関 留学生  ニュース（日本語教育） 掲載元: infoseek 首都圏の日本語学校の約6割が、地方での進学や就職を検討する留学生が増えていると回答した。背景には、都市部での進学・就職をめぐる競争の厳しさがあるとされる。 日本語学校 留学生 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE95a2xNNXZCQUc4elNtOW9jVFBTcVhoWFVFeV9EeG5JMmdCbkdLWlRYanVnQ1VBSWZXQ21oYkZLNmdxbmlhSW51OFhIN01BbW5vWThkNWMxN1FuMjhscmluUGtOYXR0Mm50ZG9vRDN4TVFrQQ?oc=5" target="_blank" rel="noopener noreferrer">首都圏の日本語学校の約6割が「地方進学・就職を検討する留学生が増加」と回答 背景には都市部での進学・就職をめぐる厳しい競争も｜Infoseekニュース</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>首都圏の日本語学校の約6割が、地方での進学や就職を検討する留学生が増えていると回答した。背景には、都市部での進学・就職をめぐる競争の厳しさがあるとされる。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 7</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 認定日本語教育機関 留学生 / 公開日: 2026-12-11 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語学校</span><span class="tag">留学生</span></div>
+  <p class="summary">掲載元: Infoseek</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="true" data-dead="false" data-text="■日本語教育 100億円で支援へ google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: 沖縄タイムス社 日本語教育への支援として100億円規模の施策が打ち出されたことを、沖縄タイムス社が報じている。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5BWURKdEppZGZpWXVCQ3NoLUVCc1N0ODk5LUdsMUFmbVVKb044enpPN2FTaW9NWEpndDhhS1ZyYjlpUldWNmRMZUtPMmNfUFp1QjQ4QXV3VjJqeUJnQ1E?oc=5" target="_blank" rel="noopener noreferrer">■日本語教育 100億円で支援へ</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>日本語教育への支援として100億円規模の施策が打ち出されたことを、沖縄タイムス社が報じている。</p>
+  <div class="row">
+    
+    <span class="badge new">新鮮ニュース</span>
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-19 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: 沖縄タイムス社</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="true" data-dead="false" data-text="日本語教育、百億円超で調整 文科省、初期指導教室が柱 google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: 日本海新聞 文部科学省が日本語教育の拡充に向け、百億円超の規模で予算を調整している。柱は外国人の子どもらに向けた初期指導教室で、日本海新聞が報じた。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE9BYzg0OTJfVmljekhxQ0lGd3V3aXV3dnI2bkdYUC0xclNrdXdvN2F3MkpXV0pkcXZkQzRLbzZqdDVGcERIb3RSVkpWLXZ2TnJy?oc=5" target="_blank" rel="noopener noreferrer">日本語教育、百億円超で調整 文科省、初期指導教室が柱</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>文部科学省が日本語教育の拡充に向け、百億円超の規模で予算を調整している。柱は外国人の子どもらに向けた初期指導教室で、日本海新聞が報じた。</p>
+  <div class="row">
+    
+    <span class="badge new">新鮮ニュース</span>
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-18 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: 日本海新聞</p>
+  <p class="related">関連報道: <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9uUk1UUG9jbDlqQUFpemZJQjRFYmZYRmtqMjh6S3lDaXBvRE5wajlmVlcycnM2QmxrZTdsWlhvVk8xY3ZHR1Vzdl9HQUV5TTl5NDd5dFF1WXJvZmxuU1JJb2c1MUZFaXdD?oc=5" target="_blank" rel="noopener noreferrer">【写真】日本語教育、百億円超で調整 文科省、初期指導教…</a></p>
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="true" data-dead="false" data-text="日本語教育112億円で調整、来年度予算 google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: ｄメニューニュース 来年度の日本語教育関連予算が112億円で調整されていると報じるニュース。日本語教育への国の予算規模に関する動向を伝える内容。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNGlndXMza1A5T2ZpODAyaUpoaWlVdDMwMXZSUm1RbUZTc0hibzhYcXo2QUthdzVJX1lLdGx2al9SQVFLaEM2Z2dDd21DZ1NoRmNESVRlRG9YMlNXeGNnYkhZUDdEVzd2dWRWVEhDOEZWQXFKRFVmNGl6am5WREpjNzF3RmwzSDJDZmdn0gGQAUFVX3lxTE1yaWRIUllHM1F0U3lYeXRzcUpGOGJBNXBhb0pLTEJPbE1iZFAyX3VZUDNkZlQ3RC02TkJZcmdEaGFLUkJUUWdqTzRNaEVvbFk0QlJhOEl6UjR2NmFlUlNXaGM5XzF4OUlyMWN4ZkplXzRlRjZFSW0tRGZOaFNEakFVNUdYY1JQdy1jZUVJRHQ0VA?oc=5" target="_blank" rel="noopener noreferrer">日本語教育112億円で調整、来年度予算</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>来年度の日本語教育関連予算が112億円で調整されていると報じるニュース。日本語教育への国の予算規模に関する動向を伝える内容。</p>
+  <div class="row">
+    
+    <span class="badge new">新鮮ニュース</span>
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-18 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: ｄメニューニュース</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="日本語教育 東京都 多文化共生  ニュース（日本語教育） source page: https://www.seikatubunka.metro.tokyo.lg.jp/chiiki_tabunka / (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({&#x27;gtm.start&#x27;: new date().gettime(),event:&#x27;gtm.js&#x27;});var f=d.getelementsbytagname(s)[0], j=d.createelement(s),dl=l!=&#x27;datalayer&#x27;?&#x27;&amp;l=&#x27;+l:&#x27;&#x27;;j.async=true;j.src= &#x27;https://www.googletagmanager.com/gtm.js?id=&#x27;+i+dl;f.pare 東京都生活文化局の多文化共生ポータル内にある「日本語教育」のページ。都による地域の日本語教育に関する取組を扱うページだが、具体的な施策内容や日程、金額は読み取れない。 日本語教育 ">
+  <p class="title"><a href="https://www.seikatubunka.metro.tokyo.lg.jp/chiiki_tabunka/tabunka/nihongo_kyouiku" target="_blank" rel="noopener noreferrer">日本語教育</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>東京都生活文化局の多文化共生ポータル内にある「日本語教育」のページ。都による地域の日本語教育に関する取組を扱うページだが、具体的な施策内容や日程、金額は読み取れない。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: 東京都 多文化共生 / 公開日: 日付不明 / ページ反映日: 2026-12-17</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">Source page: <a href="https://www.seikatubunka.metro.tokyo.lg.jp/chiiki_tabunka" target="_blank" rel="noopener noreferrer">https://www.seikatubunka.metro.tokyo.lg.jp/chiiki_tabunka</a> / (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({&#x27;gtm.start&#x27;: new Date().getTime(),event:&#x27;gtm.js&#x27;});var f=d.g…</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="日本語教育支援サービス「jpedlab for 日本語教室」提供開始 google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: dellows news 日本語教室向けの日本語教育支援サービス「jpedlab for 日本語教室」が提供開始された。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiR0FVX3lxTFBDeUZhWVRXbVVOM1FJc1huNXZBd0tRMWptXzdUNDVHYUNWZ29HM3cwclcwQVNEUGgwZ2VEajQxWklzUkE5dzlZ?oc=5" target="_blank" rel="noopener noreferrer">日本語教育支援サービス「JPEdLab for 日本語教室」提供開始</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>日本語教室向けの日本語教育支援サービス「JPEdLab for 日本語教室」が提供開始された。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-16 / ページ反映日: 2026-12-18</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: Dellows News</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="公設日本語学校が広げる交流 地元定着・関係人口に期待 google news: 認定日本語教育機関 補助金  ニュース（日本語教育） 掲載元: 日本経済新聞 公設の日本語学校を通じて地域住民と外国人との交流が広がっており、地元への定着や関係人口の拡大につながると期待されている。日本経済新聞が報じた日本語教育に関する動向である。 日本語学校 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5KeThyM1NDaFdZZUNaaXlobzZLX1V4bEt0d1ZfZTlvTHJIMkwyQWhIY3dpLXFQSDhlc3RobWFKMGFudTNkb0RjUHRFUjJIM3FvUTdHYVBYTng1TlVfbTdtVzEyQ2hJUWNDYk9n?oc=5" target="_blank" rel="noopener noreferrer">公設日本語学校が広げる交流 地元定着・関係人口に期待</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>公設の日本語学校を通じて地域住民と外国人との交流が広がっており、地元への定着や関係人口の拡大につながると期待されている。日本経済新聞が報じた日本語教育に関する動向である。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 認定日本語教育機関 補助金 / 公開日: 2026-12-13 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語学校</span></div>
+  <p class="summary">掲載元: 日本経済新聞</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="【2026年（令和8年）】日本語教育能力検定試験とは？試験時間や日程、内容について解説！ google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: アガルートアカデミー 2026年度（令和8年度）の日本語教育能力検定試験について、試験時間・日程・出題内容を受験者向けに解説する記事。日本語教師を目指す人が試験の全体像をつかむための情報。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VcU5HSGdTbzdHLXZmYnYxN0dKZEhxU0lGblhCNklqWTl3MG5KQzdWQUNMcUhZZWwwWnZ4TTYzYnVMRl9MS0xVU3BNMUtqV011TjlOSUV3RmNtdw?oc=5" target="_blank" rel="noopener noreferrer">【2026年（令和8年）】日本語教育能力検定試験とは？試験時間や日程、内容について解説！</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>2026年度（令和8年度）の日本語教育能力検定試験について、試験時間・日程・出題内容を受験者向けに解説する記事。日本語教師を目指す人が試験の全体像をつかむための情報。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-low">AI関連度 低</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-11 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: アガルートアカデミー</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="日本語教育能力検定試験の合格率・難易度は？合格点も解説！ google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: アガルートアカデミー 日本語教育能力検定試験の合格率や難易度、合格点の目安を解説する記事で、日本語教師を目指す受験希望者が主な対象。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBEUnRCLUhTZjk0Q0lnU0tNV1R2ZTUtZlM1LUxuZm11VHlIUnFCcHJnYi1sNjlRdmNNUkdrRWQxOERpYW5oMUR6dUNJTHQ2Yjllam1zX3l4YWQ3MkFva2RJYnI5TWlhdw?oc=5" target="_blank" rel="noopener noreferrer">日本語教育能力検定試験の合格率・難易度は？合格点も解説！</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>日本語教育能力検定試験の合格率や難易度、合格点の目安を解説する記事で、日本語教師を目指す受験希望者が主な対象。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-low">AI関連度 低</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-11 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: アガルートアカデミー</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="「日本語教育の参照枠」 をイラストと図解で解説する入門書、12月発売！ 27年2月には著者による特別対談セミナーも開催 google news: 文化庁 日本語教育 公募  ニュース（日本語教育） 掲載元: koubo 「日本語教育の参照枠」をイラストと図解でわかりやすく解説する入門書が12月に発売される。2027年2月には著者による特別対談セミナーも開催される予定。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9vV2pjNDlrT1pNR2RYOXlLZ1ZGaWsxS2dlVnpsOUt5MFBoek1LaWJMUWdmQUJWMTEyWTJNOVotYmRmZE1FS2xDTFFHa2xQbFZ5ZW1ENWFhVjBDNW5IRUJSN1Fhc2xaeFJjWUE?oc=5" target="_blank" rel="noopener noreferrer">「日本語教育の参照枠」 をイラストと図解で解説する入門書、12月発売！ 27年2月には著者による特別対談セミナーも開催</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>「日本語教育の参照枠」をイラストと図解でわかりやすく解説する入門書が12月に発売される。2027年2月には著者による特別対談セミナーも開催される予定。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 文化庁 日本語教育 公募 / 公開日: 2026-12-02 / ページ反映日: 2026-12-05</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: Koubo</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="日本語教育能力検定試験、cbt方式へ全面移行 | 全国47都道府県で年間を通じた受験が可能に google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: pr times 日本語教育能力検定試験がcbt方式へ全面移行し、全国47都道府県で年間を通じて受験できるようになる。日本語教師を目指す人や日本語教育関係者が対象。 日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBIaUg4Z1dBS2dOc1dZR0hKR1NlVDFxNEpucTNjUlVrZzdYNjYtRVo1RkpHOUNNVEh4Rm5ORXp4dnFjSDliV3ltcXhqVEtYZDZQRmJHR1phMHhDZGNlMldGRl9wejNYdnMxMUE?oc=5" target="_blank" rel="noopener noreferrer">日本語教育能力検定試験、CBT方式へ全面移行 | 全国47都道府県で年間を通じた受験が可能に</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>日本語教育能力検定試験がCBT方式へ全面移行し、全国47都道府県で年間を通じて受験できるようになる。日本語教師を目指す人や日本語教育関係者が対象。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 4</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-01 / ページ反映日: 2026-12-14</p>
+  <div><span class="tag">日本語教育</span></div>
+  <p class="summary">掲載元: PR TIMES</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="留学生の在籍管理で5校を改善指導…東京福祉大は2年連続 google news: 文部科学省 日本語教育 留学生  ニュース（日本語教育） 掲載元: リセマム 留学生の在籍管理が不適切だったとして、5校が改善指導を受けた。東京福祉大学は2年連続の指導となった。 留学生 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1WOEZ2SzlLYVJhSjhXZHJwQzBtV1doa0hjREpZSEFETGwwR2dRYjh0bFdHX2NTSE9mVjR0NXFSd19HMzJxN0szRkp2b2dFdlQ2bjY4MVJhXzJhazhPb3RLanNwOXdqdw?oc=5" target="_blank" rel="noopener noreferrer">留学生の在籍管理で5校を改善指導…東京福祉大は2年連続</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>留学生の在籍管理が不適切だったとして、5校が改善指導を受けた。東京福祉大学は2年連続の指導となった。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 文部科学省 日本語教育 留学生 / 公開日: 2026-12-16 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">留学生</span></div>
+  <p class="summary">掲載元: リセマム</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="留学生の在籍管理指導対象校｜大泉稔 google news: 育成就労 日本語  ニュース（日本語教育） 掲載元: jijico 留学生の在籍管理が不十分とされ、指導の対象となった学校を扱う解説で、執筆者は大泉稔氏、掲載元はjijico。日本語学校など留学生を受け入れる教育機関が対象となる話題。 留学生 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE9JaUJNOThEWnVPRUNhVjExallWVUFtUUdPWmxQMXlVdEpuWHl3eDZsZ0hUY3psYUhsZkZ6dkZFUEZ4VVJrODNaSDJzTDA0U21XZTAyRWhFVzFkT3RXazdTdzd1SQ?oc=5" target="_blank" rel="noopener noreferrer">留学生の在籍管理指導対象校｜大泉稔</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>留学生の在籍管理が不十分とされ、指導の対象となった学校を扱う解説で、執筆者は大泉稔氏、掲載元はJIJICO。日本語学校など留学生を受け入れる教育機関が対象となる話題。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-16 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">留学生</span></div>
+  <p class="summary">掲載元: JIJICO</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="【県政の針路は 12.20佐賀県知事選④】福祉 育てた介護人材 流出も google news: 福岡県 外国人介護人材 補助金  ニュース（日本語教育） 掲載元: 西日本新聞me 12月20日投開票の佐賀県知事選を取り上げる連載の第4回で、福祉分野をテーマに、県内で育てた介護人材が他地域へ流出している課題を扱う。西日本新聞meが掲載した。 介護人材 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE13amptWUFkYVAtUzExREFCSEV5OC1EQmw5UFN6cWZSUFIwMFA5N0hNcktHOERJV25YX1RLRFRKRnJFbG1vdV9ydWp6TUpoeHhZT3QxVU93?oc=5" target="_blank" rel="noopener noreferrer">【県政の針路は 12.20佐賀県知事選④】福祉 育てた介護人材 流出も</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>12月20日投開票の佐賀県知事選を取り上げる連載の第4回で、福祉分野をテーマに、県内で育てた介護人材が他地域へ流出している課題を扱う。西日本新聞meが掲載した。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 福岡県 外国人介護人材 補助金 / 公開日: 2026-12-15 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">介護人材</span></div>
+  <p class="summary">掲載元: 西日本新聞me</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="増える外国人留学生、日本の高等教育の課題とは google news: 日本語教育 補助金  ニュース（日本語教育） 掲載元: ニコニコニュース 外国人留学生が増える中で、日本の高等教育が直面する課題を取り上げた話題。ニコニコニュースに掲載されている。 留学生 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBLQ21CSkhjd292SlVCeUk2TFBock5JcU41RDV3bTRUWFZ4bzd5NVZZVW04NnVpVEtYRzFSUmg2aGJzM2RTMk1fTWtZQW1iQ0NvZ2dsLWRqTGNHUWtFeThBUGw5aXM2M0hBb2xiMXdHSGNuRlk?oc=5" target="_blank" rel="noopener noreferrer">増える外国人留学生、日本の高等教育の課題とは</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>外国人留学生が増える中で、日本の高等教育が直面する課題を取り上げた話題。ニコニコニュースに掲載されている。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-14 / ページ反映日: 2026-12-14</p>
+  <div><span class="tag">留学生</span></div>
+  <p class="summary">掲載元: ニコニコニュース</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+
+
+<article class="cat-education" data-category="ニュース（日本語教育）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="奈良県の高校で高校生と外国人留学生が日本の昔遊びを一緒に楽しみました google news: 認定日本語教育機関 留学生  ニュース（日本語教育） 掲載元: やさしい朝日新聞 奈良県の高校で、高校生と外国人留学生が日本の昔遊びを一緒に楽しみました。やさしい朝日新聞が伝えた、留学生と地元の高校生の交流の話題です。 留学生 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBMYUhXOFE0cWU1STZwTGx1Wk1DUjlhQkRxVEFmdTBoa25vamxOeWxqd29CVzJfcmhMZnRXRXJyNThxR0d2aXRZbkRhUXVyaEZxNUtwYm9tV1NGcDFsaXh1a3Jka2VpcE0?oc=5" target="_blank" rel="noopener noreferrer">奈良県の高校で高校生と外国人留学生が日本の昔遊びを一緒に楽しみました</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>奈良県の高校で、高校生と外国人留学生が日本の昔遊びを一緒に楽しみました。やさしい朝日新聞が伝えた、留学生と地元の高校生の交流の話題です。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-education">ニュース（日本語教育）</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-low">AI関連度 低</span>
+  </div>
+  <p class="item-meta">出典: Google News: 認定日本語教育機関 留学生 / 公開日: 2026-11-30 / ページ反映日: 2026-12-13</p>
+  <div><span class="tag">留学生</span></div>
+  <p class="summary">掲載元: やさしい朝日新聞</p>
+  
+  <p class="summary">次アクション: 認定校、登録日本語教員、Can Do評価との接点を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 認定日本語教育機関、登録日本語教員、Can Do型評価などの政策文脈に沿って、教育品質管理と学習継続支援の導入提案に使えます。</p>
+  
+</article>
+</div><div class="section-head"><h2 class="section-title"><span class="section-dot cat-visa"></span>ニュース（外国人・ビザ）</h2><span class="count">92件</span></div>
+<div class="list">
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="在留期間内での変更又は更新許可を希望する場合について 出入国在留管理庁  ニュース（外国人・ビザ） source page: https://www.moj.go.jp/isa/ / 〇 ４月に就労を開始することを目的とした留学生からの在留資格変更許可申請 〇 在留資格「技能実習」から在留資格「特定技能」への在留資格変更許可申請 （注２）中長期在留者ではなく、３か月以内の在留期間をお持ちの方は、その在留期間のおおむね２分の１が経過したときから申請 が可能です。 / 〇 在留資格変更許可申請 在留資格の変更の事由が生じたら速やかに申請をしてください。 / そうした 日常生活上の制限が発生することを避けるためには、在留期間内（特例期間に至る前）に在留資格の変更又は在留期間の更新が許可されることが望… 出入国在留管理庁が、在留期間内に在留資格の変更・更新の許可を得たい在留カード所持者向けに申請時期の目安を示した。在留期間更新は満了の3か月前から45日前まで、在留資格変更は事由が生じたら速やかに申請するよう求めている。 留学生 在留資格 特定技能 技能実習 ">
+  <p class="title"><a href="https://www.moj.go.jp/isa/10_00270.html" target="_blank" rel="noopener noreferrer">在留期間内での変更又は更新許可を希望する場合について</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>出入国在留管理庁が、在留期間内に在留資格の変更・更新の許可を得たい在留カード所持者向けに申請時期の目安を示した。在留期間更新は満了の3か月前から45日前まで、在留資格変更は事由が生じたら速やかに申請するよう求めている。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 14</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: 出入国在留管理庁 / 公開日: 日付不明 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">留学生</span><span class="tag">在留資格</span><span class="tag">特定技能</span><span class="tag">技能実習</span></div>
+  <p class="summary">Source page: <a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener noreferrer">https://www.moj.go.jp/isa/</a> / 〇 ４月に就労を開始することを目的とした留学生からの在留資格変更許可申請 〇 在留資格「技能実習」から在留資格「特定技能」への在留資格変更許可申請 （注２）中長期在留者ではなく、３か月以内の在留期間をお持ちの方は、その在留期間のおおむね２分の１が経過したときから申請 が可能…</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="bp3mi kalsel siapkan calon pekerja migran, jepang butuh banyak caregiver google news: indonesia: japanese language インドネシア ニュース（外国人・ビザ） 日本語概要: 日本就労を目指すインドネシア人候補者向け情報です。 / 原文抜粋: bp3mi kalsel siapkan calon pekerja migran, jepang butuh banyak caregiver bp3mi kalsel sia… 南カリマンタン州のbp3mi（インドネシア移住労働者保護庁の地方機関）が、日本で働くことを目指す移住労働者候補の準備を進めているという話題です。日本では介護人材（ケアギバー）の需要が高いとされ、インドネシア人候補者が対象です。 caregiver epa jepang pekerja migran pekerja ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOR1ZYVmZxbGN6M281SG9Yb25NbkdXbjVXdnNRaXFpUFpyLXJrZF9TOEhEY0pfNWU3cUpubkVteEk4OEVPQVp0NWZUVEZ0VjUwX0FRWjQyTkZ2V01zdFd5Y3JyRGtqTlhCZThuU2dQeUc3U1UzN3VpT2pYVW5UaUxycFlNQWVCTlU1UjN5Sl9aQ3Awdy03eGZOWEJKdXN5dGI5RXc?oc=5" target="_blank" rel="noopener noreferrer">BP3MI Kalsel Siapkan Calon Pekerja Migran, Jepang Butuh Banyak Caregiver</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>南カリマンタン州のBP3MI（インドネシア移住労働者保護庁の地方機関）が、日本で働くことを目指す移住労働者候補の準備を進めているという話題です。日本では介護人材（ケアギバー）の需要が高いとされ、インドネシア人候補者が対象です。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    <span class="badge country">インドネシア</span>
+    <span class="badge">スコア 13</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: Indonesia: Japanese language / 公開日: 2026-12-05 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">caregiver</span><span class="tag">EPA</span><span class="tag">Jepang</span><span class="tag">pekerja migran</span><span class="tag">pekerja</span></div>
+  <p class="summary">日本語概要: 日本就労を目指すインドネシア人候補者向け情報です。 / 原文抜粋: BP3MI Kalsel Siapkan Calon Pekerja Migran, Jepang Butuh Banyak Caregiver BP3MI Kalsel Sia…</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="外国人の在留資格「特定技能」と「育成就労」について、ルールの一部が変わります google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: やさしい朝日新聞 在留資格「特定技能」と「育成就労」について、ルールの一部が変更されることを、やさしい朝日新聞が伝えている。外国人材を受け入れる企業や支援機関、働く外国人が対象となる制度変更の話題。 在留資格 特定技能 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1IUE5DYUFodURMZTg5MkhfNWNwbnNZSWgwWTZaeVBPREZ2b2szWTVIZmtlaURBbjVOQWN0RXdjOHYwd1lmTFk0cHdMaFFGVndkdzNjdUhPQ1REQ0wxc29EYjNjS1FDN28?oc=5" target="_blank" rel="noopener noreferrer">外国人の在留資格「特定技能」と「育成就労」について、ルールの一部が変わります</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>在留資格「特定技能」と「育成就労」について、ルールの一部が変更されることを、やさしい朝日新聞が伝えている。外国人材を受け入れる企業や支援機関、働く外国人が対象となる制度変更の話題。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 12</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-17 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">在留資格</span><span class="tag">特定技能</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: やさしい朝日新聞</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="在留資格「特定技能」「育成就労」、介護や建設など7分野の運用変更 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: 朝日新聞 在留資格「特定技能」「育成就労」について、介護や建設など7分野で運用が変更されることを朝日新聞が報じた。 在留資格 特定技能 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1yYUt3cFhxQzVKMGRud2lVaFNzX2hXdllLLXVEcE1PZ1VvZlZPWmJLWENKcmtueS1Nb3NyaVNMWHpkZS1hYWEtNGRBVEVkVkxCbXNSWFVUb25vR083QXg3UG84TEZPRVk?oc=5" target="_blank" rel="noopener noreferrer">在留資格「特定技能」「育成就労」、介護や建設など7分野の運用変更</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>在留資格「特定技能」「育成就労」について、介護や建設など7分野で運用が変更されることを朝日新聞が報じた。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 12</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-15 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">在留資格</span><span class="tag">特定技能</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: 朝日新聞</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="外国人の新たな在留資格「育成就労」 日本語教育の体制、全国的に課題 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: 47news 外国人の新たな在留資格「育成就労」の開始に向け、受け入れ側の日本語教育の体制づくりが全国的な課題になっていることを伝えるニュース。育成就労で働く外国人と、受け入れ企業や自治体が対象。 日本語教育 在留資格 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFA0LXllTG8wT1NOOGVxSUJ3RXdqWTFBb2dURTNXZVlJOUhZdjdfY0JwQlZVbFlhbmtvYzVFbHBlSFo5OTZlWnMyeGFnMA?oc=5" target="_blank" rel="noopener noreferrer">外国人の新たな在留資格「育成就労」 日本語教育の体制、全国的に課題</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>外国人の新たな在留資格「育成就労」の開始に向け、受け入れ側の日本語教育の体制づくりが全国的な課題になっていることを伝えるニュース。育成就労で働く外国人と、受け入れ企業や自治体が対象。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 12</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-14 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span><span class="tag">在留資格</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: 47NEWS</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="bukan lagi magang, kerja ke jepang lewat skema esd: lpk serbaindo wisuda 120 calon pekerja, mayoritas caregiver - suara merdeka google news: indonesia: japan workers インドネシア ニュース（外国人・ビザ） 日本語概要: インドネシア発の日本就労・外国人材関連情報です。 / 原文抜粋: bukan lagi magang, kerja ke jepang lewat skema esd: lpk serbaindo wisuda 120 calon pekerj… インドネシアの職業訓練校lpk serbaindoが、従来の技能実習（マグang）ではなくesdスキームで日本へ働きに行く候補者120人の卒業式を開いた。卒業生は介護分野が多数を占める。 外国人材 caregiver epa jepang pekerja ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxOeVk3TEdpOXRsNThKU3FZWmVQQ2M5WkUwbUxrWUprekxKajJldDJxUnVvLWFjVjg0NGRCblpOSkh2SnpQM2xRdVJMalVMZDNrYjdRZV9EQlo3SlBmSWo1SmI3TGdRV1lWV0NDelQwSUNCTkpQeHM3WWZiQUFhaWR2MHVIOU00VUgxRzg1dVNyMnUyVUhGU2kwZkl3OE5mZm80VjNJaFYtS1pNX0NIOTdhRGF2eWxNRGtubVBacldGTDZjTUZXNkpwMWV3cTlYenFYQVZWSVdQQmhqbFJzb29JMkZSX3JTeFpQSms2X1dveDJDXzVSXzM3YTBJTkk3UdIBgwJBVV95cUxOdUhOZlNveDE1U2FEVFVNY2FJWDd6WmgzRTRwdDhpRDB2bjdWbi12SFNtRHlRTWlEMXFJT0Z0Nkp4dnh3N1phVWNhZno2REhXMlFTU2ZHSlFxVDFCUEQ4OFhNNWFqN2N5cmNRWF9ZQWJUSDhKQV9VblZybHhvRlFTaEd6VmMwSWhndy1jejl4NmdGX0dxRnVQeWxMMmtIQjZvV2ljVGtLcFM5WjVaS2VqU1l4N0hFWWZDRnAwUEJmQUVtM2VqQUlJZVRjTVplbktVYzkwS0hJcy1SSzhFNkdXeTJNeEZSNGc4bzZXbWxndUw5YjBXcDJueXpMSEY0TzhxTTJZ?oc=5" target="_blank" rel="noopener noreferrer">Bukan Lagi Magang, Kerja ke Jepang Lewat Skema ESD: LPK Serbaindo Wisuda 120 Calon Pekerja, Mayoritas Caregiver - Suara Merdeka</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>インドネシアの職業訓練校LPK Serbaindoが、従来の技能実習（マグang）ではなくESDスキームで日本へ働きに行く候補者120人の卒業式を開いた。卒業生は介護分野が多数を占める。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    <span class="badge country">インドネシア</span>
+    <span class="badge">スコア 12</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: Indonesia: Japan workers / 公開日: 2026-12-08 / ページ反映日: 2026-12-14</p>
+  <div><span class="tag">外国人材</span><span class="tag">caregiver</span><span class="tag">EPA</span><span class="tag">Jepang</span><span class="tag">pekerja</span></div>
+  <p class="summary">日本語概要: インドネシア発の日本就労・外国人材関連情報です。 / 原文抜粋: Bukan Lagi Magang, Kerja ke Jepang Lewat Skema ESD: LPK Serbaindo Wisuda 120 Calon Pekerj…</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="true" data-dead="false" data-text="静岡県内の日本語学校に変化の時 教育課程の見直し急ぐ 2029年までに認定／技能実習→育成就労【多民時代しずおか】 google news: 認定日本語教育機関 留学生  ニュース（外国人・ビザ） 掲載元: 静岡新聞digital 静岡県内の日本語学校が、2029年までに認定日本語教育機関の認定を受けるため、教育課程の見直しを急いでいる。技能実習から育成就労への移行も重なり、日本語教育の体制に変化が求められている。 日本語学校 育成就労 技能実習 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9KbjNKU2tVRlBfd2d4MGpTRkNCMG9abktJT2F0bFA3Y1JUM1QyNFN3VkRrVzhMekVKZ2tiR21kYlVrMFplU3pjdW1VUlZMdw?oc=5" target="_blank" rel="noopener noreferrer">静岡県内の日本語学校に変化の時 教育課程の見直し急ぐ 2029年までに認定／技能実習→育成就労【多民時代しずおか】</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>静岡県内の日本語学校が、2029年までに認定日本語教育機関の認定を受けるため、教育課程の見直しを急いでいる。技能実習から育成就労への移行も重なり、日本語教育の体制に変化が求められている。</p>
+  <div class="row">
+    
+    <span class="badge new">新鮮ニュース</span>
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 11</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 認定日本語教育機関 留学生 / 公開日: 2026-12-19 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語学校</span><span class="tag">育成就労</span><span class="tag">技能実習</span></div>
+  <p class="summary">掲載元: 静岡新聞DIGITAL</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="true" data-dead="false" data-text="【特定技能×日本語教育】a‑station、jlpt n3合格を目指す12か月間の新教育プログラムを発表！ai活用で外国人材の育成・定着を支援 google news: 日本語教育 補助金  ニュース（外国人・ビザ） 掲載元: excite エキサイト a-stationが、特定技能で働く外国人材を対象に、jlpt n3合格を目指す12か月間の新しい日本語教育プログラムを発表した。aiを活用して外国人材の育成と定着を支援する内容。 日本語教育 外国人材 特定技能 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5KQVIzVDhqUUlHVUpUMElLai0wRFh5WE1ZOThSaU1odVlDM2tiQ1RCQWlNdVJRdVJ4aEhMYnlJbVB0ZE9UeWJDeElYbTJBd24zV2h0bkJ5WHpBaUE0U0pjb1o2MVQzNVE1V3E4VC01a0hyOURi?oc=5" target="_blank" rel="noopener noreferrer">【特定技能×日本語教育】A‑station、JLPT N3合格を目指す12か月間の新教育プログラムを発表！AI活用で外国人材の育成・定着を支援</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>A-stationが、特定技能で働く外国人材を対象に、JLPT N3合格を目指す12か月間の新しい日本語教育プログラムを発表した。AIを活用して外国人材の育成と定着を支援する内容。</p>
+  <div class="row">
+    
+    <span class="badge new">新鮮ニュース</span>
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 11</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語教育 補助金 / 公開日: 2026-12-18 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span><span class="tag">外国人材</span><span class="tag">特定技能</span></div>
+  <p class="summary">掲載元: Excite エキサイト</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="「受け入れた後」が問われる時代へ 育成就労・留学生・特定技能の現場に求められる3つの視点｜平山裕康 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: jijico 育成就労・留学生・特定技能の外国人を受け入れた後の現場で求められる3つの視点を取り上げた解説で、受入企業や支援側が対象。jijicoに掲載された平山裕康氏の記事。 留学生 特定技能 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9kZFM1UF80WFNOLW9TOHFfUUFQdHhtWUI4S25IRVloMW14aHJSTDhWMmtON0tmNlhPRUFWZV9TdXRoWGVWV0I1bGZQTFBPRDVoN1hpMmhoNmVEa2FEX01jbW1iNDR2QldB?oc=5" target="_blank" rel="noopener noreferrer">「受け入れた後」が問われる時代へ 育成就労・留学生・特定技能の現場に求められる3つの視点｜平山裕康</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>育成就労・留学生・特定技能の外国人を受け入れた後の現場で求められる3つの視点を取り上げた解説で、受入企業や支援側が対象。JIJICOに掲載された平山裕康氏の記事。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 11</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-18 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">留学生</span><span class="tag">特定技能</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: JIJICO</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="物流倉庫の外国人材、受入れと定着のカギは？特定技能・育成就労の最新要件と教育事例をまとめた無料資料を公開｜船井総研sc google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: agara 紀伊民報 船井総研scが、物流倉庫で外国人材を受け入れ定着させるための無料資料を公開した。特定技能・育成就労の最新要件と教育事例をまとめており、物流業界の受入企業が対象。 外国人材 特定技能 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5ZV1poUm9lUjlvRWZKNGp0OEl2RTlQS3RMbmMxOW9ZVlI5STN6UmJGTG40NENxRlBVclJYUXJ1Q212LXRySjVrZEFQTUNUcUxpcE9seUU1aWd1N0VlRldWbC12RzF2RTBrNkU0NUFxbl9LSndOVU54TFBR?oc=5" target="_blank" rel="noopener noreferrer">物流倉庫の外国人材、受入れと定着のカギは？特定技能・育成就労の最新要件と教育事例をまとめた無料資料を公開｜船井総研SC</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>船井総研SCが、物流倉庫で外国人材を受け入れ定着させるための無料資料を公開した。特定技能・育成就労の最新要件と教育事例をまとめており、物流業界の受入企業が対象。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 11</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-11-27 / ページ反映日: 2026-12-10</p>
+  <div><span class="tag">外国人材</span><span class="tag">特定技能</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: AGARA 紀伊民報</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="外国人材 来春に迫る「育成就労」 日本語教育 担い手足りない 道内の認定校ゼロ 教員不足、地方さらに確保厳しく google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: 北海道新聞デジタル 来春に迫る育成就労制度の開始を前に、日本語教育の担い手が不足している問題を取り上げている。北海道内には認定校がなく、教員不足で地方ほど人材確保が厳しくなっている。 日本語教育 外国人材 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE93VGtlZ095WHlyNkZiZlgwN2xUWEpaZEFDTGVnbDNQTW9GZnVLYWJYQ3lfNnA0Z1Y3OFZWVkdvV1F1YVhqUERUVzhDS2JqY0liRDVENnJSMzhFQQ?oc=5" target="_blank" rel="noopener noreferrer">外国人材 来春に迫る「育成就労」 日本語教育 担い手足りない 道内の認定校ゼロ 教員不足、地方さらに確保厳しく</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>来春に迫る育成就労制度の開始を前に、日本語教育の担い手が不足している問題を取り上げている。北海道内には認定校がなく、教員不足で地方ほど人材確保が厳しくなっている。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 11</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-11-23 / ページ反映日: 2026-12-07</p>
+  <div><span class="tag">日本語教育</span><span class="tag">外国人材</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: 北海道新聞デジタル</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="want to work as a nurse or caregiver in japan? philippines and japan discuss improving recruitment pathway google news: philippines: care workers フィリピン ニュース（外国人・ビザ） 日本語概要: フィリピン発の日本就労・外国人材関連情報です。 / 原文抜粋: want to work as a nurse or caregiver in japan? philippines and japan discuss improving re… フィリピンと日本の両政府が、フィリピン人の看護師・介護人材が日本で働くための受け入れ経路（リクルート制度）の改善について協議した。対象は日本での就労を希望するフィリピンの看護・介護人材。 外国人材 caregiver nurse ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPcmpqb3BIQmxYcGxtS1paUnlMemtoSUVDQjZ6d08yQ1hGcVg0X01Dd0pya0s5cWE1OW1oSkFJWXRNZDRvelhVYy15M1ozUDFhN05BLWo5UF83VE5Ndko5cXh2cVN3R0dYamZwRF9wT1AwVEQ0VVpsc3hrOG80RTZVQnZueFhhR0lGcmhrMU9uUjNBVUs3WWw4Y253bnFveEZpa180bmlhNnZnUXYxR01iM19OZnB2TGZrRFd3Y1hRbmtBYWV0anhuYkhHcnp3X1Y4QlQ4M0RSZkhTeEFRSjhwR09OMzBNWE0?oc=5" target="_blank" rel="noopener noreferrer">Want to work as a nurse or caregiver in Japan? Philippines and Japan discuss improving recruitment pathway</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>フィリピンと日本の両政府が、フィリピン人の看護師・介護人材が日本で働くための受け入れ経路（リクルート制度）の改善について協議した。対象は日本での就労を希望するフィリピンの看護・介護人材。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    <span class="badge country">フィリピン</span>
+    <span class="badge">スコア 9</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: Philippines: care workers / 公開日: 2026-12-11 / ページ反映日: 2026-12-16</p>
+  <div><span class="tag">外国人材</span><span class="tag">caregiver</span><span class="tag">nurse</span></div>
+  <p class="summary">日本語概要: フィリピン発の日本就労・外国人材関連情報です。 / 原文抜粋: Want to work as a nurse or caregiver in Japan? Philippines and Japan discuss improving re…</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="増える在留外国人・労働者、抱えがちな「三つの壁」 支援に取り組むnpo法人が指摘 国が取り組む地域日本語教育、沖縄での事業は google news: 地域日本語教育 支援 補助金  ニュース（外国人・ビザ） 掲載元: 沖縄タイムス社 増える外国人住民を地域で支える多文化共生をテーマに、那覇で催しが開かれ、対話の土台となる日本語教育の推進の重要性が取り上げられた。 日本語教育 地域日本語教育 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1seHRQRkJEUmNnaE53QWh3MF95ekVURFBMbElfVUtGTkZGWkphcUdvTGtJMFI2MnVKMzRsaHVLMFVwcFdNV1ZQT2dpT3gwVWRpNDNqWkh0NUN0V292QVE?oc=5" target="_blank" rel="noopener noreferrer">増える在留外国人・労働者、抱えがちな「三つの壁」 支援に取り組むNPO法人が指摘 国が取り組む地域日本語教育、沖縄での事業は</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>増える外国人住民を地域で支える多文化共生をテーマに、那覇で催しが開かれ、対話の土台となる日本語教育の推進の重要性が取り上げられた。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 9</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 地域日本語教育 支援 補助金 / 公開日: 2026-11-29 / ページ反映日: 2026-12-12</p>
+  <div><span class="tag">日本語教育</span><span class="tag">地域日本語教育</span></div>
+  <p class="summary">掲載元: 沖縄タイムス社</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="育成就労｜入管・在留関連ニュースアーカイブ｜最新在留資格・入管法の話題を分類表示 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: にしやま行政書士事務所 にしやま行政書士事務所が、育成就労をはじめとする入管・在留資格関連のニュースを分類して一覧にしているアーカイブページ。最新の在留資格や入管法の話題を追える。 在留資格 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE9RUVhBbC01d1ppYTFzemNPOVVFVjhuaUo5a2pybW8zRURBZm91UGI2ZmppSUlyNlZHVm5NTjBRYXF0VnhZb090SjNvUXlLUnVRWUxJTkJzeEpkUEUxdWRkd2x6UQ?oc=5" target="_blank" rel="noopener noreferrer">育成就労｜入管・在留関連ニュースアーカイブ｜最新在留資格・入管法の話題を分類表示</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>にしやま行政書士事務所が、育成就労をはじめとする入管・在留資格関連のニュースを分類して一覧にしているアーカイブページ。最新の在留資格や入管法の話題を追える。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-17 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">在留資格</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: にしやま行政書士事務所</p>
+  <p class="related">関連報道: <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5OUmg3aDdXTW9xd05KMWdMWkZCQzF2TEtHMHhlZUQtcGFzR2dQMkFaY3JKMzhEMFJXaUZReG9zSS1fWFJEOEExUzRQSnZYOGlBdEhKTjFYV3NKaTJtN2t1ZmRfTnItU0JvZjlNckxjQ0Q1NUdiRWZVUw?oc=5" target="_blank" rel="noopener noreferrer">留学｜入管・在留関連ニュースアーカイブ｜最新在留資格・…</a>、<a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPQ0dkNTZfNEpTVFJSTzJULUlGTDA4NlNETEZHRm4xVU1YbnNYZHR0T2VYdzEtSkVxNTktRnFXZkVIdzZIWDgtRWhGYThtMDRwV1ZOeF9DaHRfazF3a3VwR0l1VWUxYWtlUy1VLThDYTRTbTd3cjhXQmRDWW1aV0pqTlRwRQ?oc=5" target="_blank" rel="noopener noreferrer">入管政策｜入管・在留関連ニュースアーカイブ｜最新在留資…</a>、<a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOMmVrMzU0S1E1MTB2bGR3b0JyR2k2Nl82LWEtMVVsdElfNGVUZ1dhbHUzYmJoYUxNRlE0cGc5enpqR0RGN3VySWVZbHcxRUJ5amJ5ckJqSW5ZUWNxdlFoVGhtRXhYUGZMVUE3dUtvYmdjNVFyU2ZWa3ZVTG1fZjlWMExqZVE?oc=5" target="_blank" rel="noopener noreferrer">特定活動｜入管・在留関連ニュースアーカイブ｜最新在留資…</a></p>
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="「育成就労・特定技能」の細分化と、受け入れ現場に問われる人権への姿勢｜平山裕康 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: jijico 育成就労制度と特定技能制度の区分が細分化されるなか、外国人材を受け入れる現場に求められる人権への配慮のあり方を論じる解説記事。筆者は平山裕康氏で、jijicoに掲載されている。 特定技能 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5ySmlMSGx6SjNlZWJrUmRmWEdZN0d4QzRNV2RhSjNZZkszcXlpWDAydk44WE5XYV9IbnZpZ3hjeTcxSWhrblQwTml4cXVDSTE2a0NfSTFPT3h5LVdtcHJvZFMwa1Z3WVBr?oc=5" target="_blank" rel="noopener noreferrer">「育成就労・特定技能」の細分化と、受け入れ現場に問われる人権への姿勢｜平山裕康</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>育成就労制度と特定技能制度の区分が細分化されるなか、外国人材を受け入れる現場に求められる人権への配慮のあり方を論じる解説記事。筆者は平山裕康氏で、JIJICOに掲載されている。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-16 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">特定技能</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: JIJICO</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="外国人「育成就労」４月施行見据え、静岡県内関係機関が準備 日本語教育などコスト増…様子見も【web限定一問一答あり】 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: 静岡新聞digital 外国人「育成就労」制度の4月施行を見据え、静岡県内の関係機関が受け入れ準備を進めている。日本語教育などの負担増でコストが膨らむ見通しから、対応を決めず様子見をする動きもある。 日本語教育 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE16ekE0RExsZnZBa05iWnpETHlxRURjS0xUOUI1R3dOWWtySEVoNEU3aUFpN2thbmFIcWd1ekVDdVpoNFVFRnNqRy1MdVdydw?oc=5" target="_blank" rel="noopener noreferrer">外国人「育成就労」４月施行見据え、静岡県内関係機関が準備 日本語教育などコスト増…様子見も【Web限定一問一答あり】</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>外国人「育成就労」制度の4月施行を見据え、静岡県内の関係機関が受け入れ準備を進めている。日本語教育などの負担増でコストが膨らむ見通しから、対応を決めず様子見をする動きもある。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-15 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: 静岡新聞DIGITAL</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="「特定技能」4分野追加 日本語教育に地域格差、「質」担保へ国の支援急務 google news: 技能実習 日本語 試験  ニュース（外国人・ビザ） 掲載元: にしやま行政書士事務所 特定技能の対象に4分野が追加される中、外国人材への日本語教育に地域格差があることを取り上げ、教育の質を担保するための国による支援が急務だと指摘する報道。特定技能で働く外国人や受入側の地域・企業が主な対象。 日本語教育 特定技能 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9qdEZ0LUQyWWtHbFZ2VUhkN3NwNE1ORkV4MkU5RDNQMjh3VWxfc0tyYXc5OXhLVk5YZmFkNU9RcnBnRW9XWncyeHhrTVlZZ05mX2N1Nl9CMS04cWpEN2YtZ2QxN0ZvLTVSbW1HWC1tRTY2RVE?oc=5" target="_blank" rel="noopener noreferrer">「特定技能」4分野追加 日本語教育に地域格差、「質」担保へ国の支援急務</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>特定技能の対象に4分野が追加される中、外国人材への日本語教育に地域格差があることを取り上げ、教育の質を担保するための国による支援が急務だと指摘する報道。特定技能で働く外国人や受入側の地域・企業が主な対象。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 技能実習 日本語 試験 / 公開日: 2026-12-15 / ページ反映日: 2026-12-16</p>
+  <div><span class="tag">日本語教育</span><span class="tag">特定技能</span></div>
+  <p class="summary">掲載元: にしやま行政書士事務所</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="特定技能・育成就労の運用方針改定が閣議決定 ―「給食再開」と「毎月公表」から読み解く企業の採用戦略 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: jijico 特定技能・育成就労の運用方針の改定が閣議決定されたことを受け、「給食再開」と「毎月公表」という論点から、受入企業が考えるべき採用戦略を読み解く解説。対象は外国人材の採用を検討する企業。 特定技能 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE13VTQzT2RtRnNwaEdJYjBpS2xnUHprM3RXVk9pZmgzQWVENllCNzFyNFJQRGhsenFTUDNQLWxpMHNHOUEwWkI3WUw2QzJ6dER1eHZXM0dMUF9kYUw3T0RSNnMyTzQ1Ujkt?oc=5" target="_blank" rel="noopener noreferrer">特定技能・育成就労の運用方針改定が閣議決定 ―「給食再開」と「毎月公表」から読み解く企業の採用戦略</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>特定技能・育成就労の運用方針の改定が閣議決定されたことを受け、「給食再開」と「毎月公表」という論点から、受入企業が考えるべき採用戦略を読み解く解説。対象は外国人材の採用を検討する企業。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-15 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">特定技能</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: JIJICO</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="在留資格｢特定技能2号｣に合格 八幡平のホテル勤務･マビンさん google news: 技能実習 日本語 試験  ニュース（外国人・ビザ） 掲載元: にしやま行政書士事務所 岩手県八幡平市のホテルで働くマビンさんが、在留資格「特定技能2号」の試験に合格したことを伝えるニュース。特定技能2号を取得した外国人材の事例として紹介されている。 在留資格 特定技能 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBtUXowNG9MMjlZQUFPd2dxd1dQSUdLZERHOGlqYXBKRUpjZ1Z0aklUN2EyRkplRV9Zb1duV2hZcEwxSGRCUlZPUnJOSWwwRGtuUC03U2lXMlN2SjAzSkswdVpHdzM2ZTBqa1VzaC1zUUxjT1FS?oc=5" target="_blank" rel="noopener noreferrer">在留資格｢特定技能2号｣に合格 八幡平のホテル勤務･マビンさん</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>岩手県八幡平市のホテルで働くマビンさんが、在留資格「特定技能2号」の試験に合格したことを伝えるニュース。特定技能2号を取得した外国人材の事例として紹介されている。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 技能実習 日本語 試験 / 公開日: 2026-12-05 / ページ反映日: 2026-12-09</p>
+  <div><span class="tag">在留資格</span><span class="tag">特定技能</span></div>
+  <p class="summary">掲載元: にしやま行政書士事務所</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="育成就労、日本語教育に課題 福井でセミナー 外国人雇用を解説 | 経済 | 福井のニュース google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: 福井新聞社 福井で育成就労制度における日本語教育の課題をテーマにしたセミナーが開かれ、外国人雇用のポイントが解説された。福井新聞社が報じた。 日本語教育 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jeUZwRXgzWHRzaldIVGEyek93NmFsaE9CUmtWYXRObjEzcThIT0hpV3JxSXJNMmQ2M1pZOTJCeHhwNmdIM1hFejJPTXM0LVJxWC10TGpGUDMtcTdlMUE?oc=5" target="_blank" rel="noopener noreferrer">育成就労、日本語教育に課題 福井でセミナー 外国人雇用を解説 | 経済 | 福井のニュース</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>福井で育成就労制度における日本語教育の課題をテーマにしたセミナーが開かれ、外国人雇用のポイントが解説された。福井新聞社が報じた。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-04 / ページ反映日: 2026-12-16</p>
+  <div><span class="tag">日本語教育</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: 福井新聞社</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="「在留資格の変更を妨害」 仙台の日本語学校の告示を抹消 入管庁 google news: 在留資格 留学生 日本語教育  ニュース（外国人・ビザ） 掲載元: にしやま行政書士事務所 出入国在留管理庁が、在留資格の変更を妨害したとして、仙台の日本語学校の告示を抹消した。留学生の受け入れを行う日本語教育機関への指導・監督強化の動きを示す内容。 日本語学校 在留資格 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBmRXlpU05DdzZXVXBPb2Y5aFd6Wkp2bkJTUXRLS094RzZxS1ZUdWl5a24zbzFqOUhLR3FneEVDdVdQR0RyUDV2OE9naTNLaHdSRnNSeTI5d0RfeFQtaGFZMlZGQm9jUl9SbVhGVVI1bDJpZw?oc=5" target="_blank" rel="noopener noreferrer">「在留資格の変更を妨害」 仙台の日本語学校の告示を抹消 入管庁</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>出入国在留管理庁が、在留資格の変更を妨害したとして、仙台の日本語学校の告示を抹消した。留学生の受け入れを行う日本語教育機関への指導・監督強化の動きを示す内容。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 在留資格 留学生 日本語教育 / 公開日: 2026-12-03 / ページ反映日: 2026-12-06</p>
+  <div><span class="tag">日本語学校</span><span class="tag">在留資格</span></div>
+  <p class="summary">掲載元: にしやま行政書士事務所</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="育成就労制度に先立ち「jft-basic対応オンライン講習」提供開始 登録日本語教員（国家資格を持った日本語教師）が授業、教員派遣で対面にも対応。制度移行をスムーズに google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: excite エキサイト 育成就労制度の開始に先立ち、jft-basicに対応したオンライン日本語講習の提供が始まった。登録日本語教員（国家資格を持つ日本語教師）が授業を担当し、教員派遣による対面講習にも対応して、制度移行を支援する。 育成就労 jft-basic ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5pc0dPZjZ2eF9nZUVXQllzTHB1bWRkd3ktLVpmNEtURlFKcEUyUHk1RDFoU3JsWmptSXVWbEUyaGdYUUlneVE3OHVTYTFBbmpGVThKbHVxNlFOZnRZSkMtUmFVZ05iT2hzMUFPYy05aUNHWmRB?oc=5" target="_blank" rel="noopener noreferrer">育成就労制度に先立ち「JFT-Basic対応オンライン講習」提供開始 登録日本語教員（国家資格を持った日本語教師）が授業、教員派遣で対面にも対応。制度移行をスムーズに</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>育成就労制度の開始に先立ち、JFT-Basicに対応したオンライン日本語講習の提供が始まった。登録日本語教員（国家資格を持つ日本語教師）が授業を担当し、教員派遣による対面講習にも対応して、制度移行を支援する。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-02 / ページ反映日: 2026-12-10</p>
+  <div><span class="tag">育成就労</span><span class="tag">JFT-Basic</span></div>
+  <p class="summary">掲載元: Excite エキサイト</p>
+  <p class="related">関連報道: <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5iY2d0X0ZMdlVKY3Mxc2tRY01mN2JsNGNiSGtSamxnOWNMZjlnT0dxdlZvMjkxODYzdTNRbjFUQi1CTG42M0FyTXQzNEdOMWJQY0dFZnJiMWRaN3hpVWJ0Y0pRVk1uNC1p?oc=5" target="_blank" rel="noopener noreferrer">育成就労制度に先立ち「JFT-Basic対応オンライン…</a>、<a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE16M2NvelFwdmh6dDhIUWFyZjNXVV9TTC1pTGx6VGtjeGh4alRFdXF0QmpDdkxVY05sVlRtcWpwWmxQUXBjV0lBc1k0Q2JFajZSNGI2eWRZSUZpUzJXWHd3UmwzTXJ3a2NKOGc?oc=5" target="_blank" rel="noopener noreferrer">育成就労制度に先立ち「JFT-Basic対応オンライン…</a></p>
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="育成就労の日本語教育、認定校は3校のみ 来春開始も教員確保進まず google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: 朝日新聞 育成就労制度の日本語教育について、認定を受けた日本語教育機関が3校にとどまっていると報じられている。来春の制度開始を控えながら教員の確保が進んでいないという内容で、掲載元は朝日新聞。 日本語教育 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE41SlJBcmE1UHB0ejU3OTU4bF93cGxrUWJJUnl3ek9JQzktYnFObTY5MEZxZmk0bklRNVBqM1F1Q0drWU9CcFQzQWFfWUhoMEwzMzVrck9yZUZYUy1EcnpOcF93SkZ5eC16V3M0eFVB?oc=5" target="_blank" rel="noopener noreferrer">育成就労の日本語教育、認定校は3校のみ 来春開始も教員確保進まず</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>育成就労制度の日本語教育について、認定を受けた日本語教育機関が3校にとどまっていると報じられている。来春の制度開始を控えながら教員の確保が進んでいないという内容で、掲載元は朝日新聞。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-01 / ページ反映日: 2026-12-05</p>
+  <div><span class="tag">日本語教育</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: 朝日新聞</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="アプティグローバル、4月の育成就労制度開始に向け「jft-basic対応オンライン講習」提供開始へ。登録日本語教員派遣で対面教育にも対応 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: msrweb アプティグローバルが、4月に始まる育成就労制度に向けて「jft-basic対応オンライン講習」の提供を始める。登録日本語教員を派遣する対面教育にも対応し、育成就労で働く外国人の日本語学習を支援する。 育成就労 jft-basic ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiR0FVX3lxTE1rNXpsbWVhUzh6Qkd5OGFWc3FCeE4yZURQdEw0UGpPUS1EaG5kTlVzTEd6OFl1Ylk5RXM3Z2ZXdDdfMWNibmhB?oc=5" target="_blank" rel="noopener noreferrer">アプティグローバル、4月の育成就労制度開始に向け「JFT-Basic対応オンライン講習」提供開始へ。登録日本語教員派遣で対面教育にも対応</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>アプティグローバルが、4月に始まる育成就労制度に向けて「JFT-Basic対応オンライン講習」の提供を始める。登録日本語教員を派遣する対面教育にも対応し、育成就労で働く外国人の日本語学習を支援する。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-12-01 / ページ反映日: 2026-12-07</p>
+  <div><span class="tag">育成就労</span><span class="tag">JFT-Basic</span></div>
+  <p class="summary">掲載元: MSRweb</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="khẳng định năng lực tiếng nhật của cộng đồng người việt nam tại nhật bản google news: vietnam: japan workers ベトナム ニュース（外国人・ビザ） 日本語概要: 日本語要件や jft-basic/jlpt に関係します。 / 原文抜粋: khẳng định năng lực tiếng nhật của cộng đồng người việt nam tại nhật bản khẳng định năng … 在日ベトナム人コミュニティの日本語能力が高いことを取り上げた、ベトナム語のニュースです。日本語要件やjft-basic・jlptといった試験に関わる話題です。 nhật bản tiếng nhật jft-basic ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNODV1RmVXQTd2eWdCOXJobjhHdFRwVzJCYlQtRUdtNEVId0pRc1pELXl0VThKaHFBYnZrMkl1bXlKend3NkUxNGFjdU9tS2hxcjRVRElXYUFFSlJXWS0yZHBVRGM3RG9VempGUFlWNlc4YlMxOVMtVnFfb0Njc2dJbGhvVmI1R3VSSTRBNnk0dE55R1lqTW15TUk2eHVZZEh0ZEY3TEtqOE9vbThz?oc=5" target="_blank" rel="noopener noreferrer">Khẳng định năng lực tiếng Nhật của cộng đồng người Việt Nam tại Nhật Bản</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>在日ベトナム人コミュニティの日本語能力が高いことを取り上げた、ベトナム語のニュースです。日本語要件やJFT-Basic・JLPTといった試験に関わる話題です。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    <span class="badge country">ベトナム</span>
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: Vietnam: Japan workers / 公開日: 2026-11-29 / ページ反映日: 2026-12-12</p>
+  <div><span class="tag">Nhật Bản</span><span class="tag">tiếng Nhật</span><span class="tag">JFT-Basic</span></div>
+  <p class="summary">日本語概要: 日本語要件や JFT-Basic/JLPT に関係します。 / 原文抜粋: Khẳng định năng lực tiếng Nhật của cộng đồng người Việt Nam tại Nhật Bản Khẳng định năng …</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="育成就労「宿泊」は5,200人・転籍制限1年で確定｜特定技能14,800人と2027年4月の採用設計 google news: 育成就労 日本語  ニュース（外国人・ビザ） 掲載元: hotelbank 育成就労制度の宿泊分野について、受入れ見込み数が5,200人、転籍制限が1年で確定したと報じている。特定技能の宿泊分野は14,800人とされ、2027年4月に向けた宿泊施設の外国人材採用設計が論点になる。 特定技能 育成就労 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNWnRReTRLNjBWZjdMa3Utb3NkaFZ6cG5DeDRlbWRhSmZoSFo0WmRkXzhlRkVzQTJIZ0VzWG1qTFp4S2lMTFk1blZsRnlrTzR4cHBtN1VKTWNQaHV1S0dVNXkwLUZNZWRxSXlCNFBCbDNCb1NERWktMmVuNTZwcUhjUFllUXVUTzZvSW85T1ZIVzA4WDdxQThHeEh0a1k1MUVHamRXQTdNdw?oc=5" target="_blank" rel="noopener noreferrer">育成就労「宿泊」は5,200人・転籍制限1年で確定｜特定技能14,800人と2027年4月の採用設計</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>育成就労制度の宿泊分野について、受入れ見込み数が5,200人、転籍制限が1年で確定したと報じている。特定技能の宿泊分野は14,800人とされ、2027年4月に向けた宿泊施設の外国人材採用設計が論点になる。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 8</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-high">AI関連度 高</span>
+  </div>
+  <p class="item-meta">出典: Google News: 育成就労 日本語 / 公開日: 2026-11-27 / ページ反映日: 2026-12-10</p>
+  <div><span class="tag">特定技能</span><span class="tag">育成就労</span></div>
+  <p class="summary">掲載元: HotelBank</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="カテゴリー審査資料の取扱いについて 出入国在留管理庁  ニュース（外国人・ビザ） source page: https://www.moj.go.jp/isa/ / その他の注意点について 令和９年４月から就労を予定されている留学生の方は、 在留資格「留学」から就労資格への変更申請を予定されている皆様へ のページをご覧ください。 / 対象となる在留資格・申請 在留資格「高度専門職」、「経営・管理」、「研究」、「技術・人文知識・国際業務」、「企業内転勤」及び「技能」に係る在留資格認定証明書交付申請、在留資格変更許可申請、在留期間更新許可申請及び在留資格取得許可申請（「高度専門職２号」については在留資格変更許可申 / （５）事業所の開設が令和９年中であるなど、令和７年分の法定調書… 出入国在留管理庁が、令和9年1月以降の「技術・人文知識・国際業務」など就労系在留資格の申請で、所属機関のカテゴリー審査資料を当面どう扱うかを示した。原則として令和7年分の法定調書合計表を提出し、令和8年分の納付書写しと申告書で区分変更を希望できる場合もある。 留学生 在留資格 ">
+  <p class="title"><a href="https://www.moj.go.jp/isa/10_00283.html" target="_blank" rel="noopener noreferrer">カテゴリー審査資料の取扱いについて</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>出入国在留管理庁が、令和9年1月以降の「技術・人文知識・国際業務」など就労系在留資格の申請で、所属機関のカテゴリー審査資料を当面どう扱うかを示した。原則として令和7年分の法定調書合計表を提出し、令和8年分の納付書写しと申告書で区分変更を希望できる場合もある。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 7</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: 出入国在留管理庁 / 公開日: 日付不明 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">留学生</span><span class="tag">在留資格</span></div>
+  <p class="summary">Source page: <a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener noreferrer">https://www.moj.go.jp/isa/</a> / その他の注意点について 令和９年４月から就労を予定されている留学生の方は、 在留資格「留学」から就労資格への変更申請を予定されている皆様へ のページをご覧ください。 / 対象となる在留資格・申請 在留資格「高度専門職」、「経営・管理」、「研究」、「技術・人文知識・国際業務」…</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="true" data-dead="false" data-text="入管庁と文科省、日本語教育機関に留学生の面談と生活指導を要請 馬喰町駅の死亡事件受け google news: 日本語学校 入学前教育  ニュース（外国人・ビザ） 掲載元: novaist 出入国在留管理庁と文部科学省が、日本語教育機関に対し留学生との面談や生活指導の実施を要請した。馬喰町駅での死亡事件を受けた対応で、対象は留学生を受け入れる日本語学校などの機関。 日本語教育 留学生 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE9TMF9iX1NFcFZ6TXVkUEJTR0sxV2d6NVJTd3FRN3NpdDRpdVZzOUZ2aUxqTk5nbnBtOWFaSVFaN2ZVdXM5Z01Xb090RW1rOEhvV2k1N3pyekZ2LTMzZE5Sbw?oc=5" target="_blank" rel="noopener noreferrer">入管庁と文科省、日本語教育機関に留学生の面談と生活指導を要請 馬喰町駅の死亡事件受け</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>出入国在留管理庁と文部科学省が、日本語教育機関に対し留学生との面談や生活指導の実施を要請した。馬喰町駅での死亡事件を受けた対応で、対象は留学生を受け入れる日本語学校などの機関。</p>
+  <div class="row">
+    
+    <span class="badge new">新鮮ニュース</span>
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    
+    <span class="badge">スコア 7</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 日本語学校 入学前教育 / 公開日: 2026-12-18 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">日本語教育</span><span class="tag">留学生</span></div>
+  <p class="summary">掲載元: NOVAIST</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="nhật bản điều chỉnh chính sách tiếp nhận lao động nước ngoài google news: vietnam: japan workers ベトナム ニュース（外国人・ビザ） 日本語概要: ベトナム発の日本就労・外国人材関連情報です。 / 原文抜粋: nhật bản điều chỉnh chính sách tiếp nhận lao động nước ngoài nhật bản điều chỉnh chính sá… 日本が外国人労働者の受け入れ政策を見直しているという、ベトナム語圏向けの報道。ベトナム人を含む外国人材の日本就労に影響しうる政策動向。 外国人材 nhật bản lao động ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPOEplaTBETlhXRGYzTmtDbFJUTTZpWG9WQXcyQ1F4NDRtZ2hMeG10d3duWVgyNlJVZFE2UUJTWmd0aGlLN2dUMElCdXlPcU5wZFBnZ2NUbEE2a1hTU1N5SEluVmhidWZyaWh2ek40d2daQzRKaTE2czg3dWI5RmswRFpadjhKZGRma1NCYlB5U3RZVWVkLVBhSWFUQW9fZHd3?oc=5" target="_blank" rel="noopener noreferrer">Nhật Bản điều chỉnh chính sách tiếp nhận lao động nước ngoài</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>日本が外国人労働者の受け入れ政策を見直しているという、ベトナム語圏向けの報道。ベトナム人を含む外国人材の日本就労に影響しうる政策動向。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    <span class="badge country">ベトナム</span>
+    <span class="badge">スコア 7</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: Vietnam: Japan workers / 公開日: 2026-12-17 / ページ反映日: 2026-12-18</p>
+  <div><span class="tag">外国人材</span><span class="tag">Nhật Bản</span><span class="tag">lao động</span></div>
+  <p class="summary">日本語概要: ベトナム発の日本就労・外国人材関連情報です。 / 原文抜粋: Nhật Bản điều chỉnh chính sách tiếp nhận lao động nước ngoài Nhật Bản điều chỉnh chính sá…</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+
+
+<article class="cat-visa" data-category="ニュース（外国人・ビザ）" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="nhật bản mở rộng phạm vi công việc cho lao động nước ngoài google news: vietnam: japan workers ベトナム ニュース（外国人・ビザ） 日本語概要: ベトナム発の日本就労・外国人材関連情報です。 / 原文抜粋: nhật bản mở rộng phạm vi công việc cho lao động nước ngoài nhật bản mở rộng phạm vi công … 日本が外国人労働者の就労できる業務の範囲を広げるという、ベトナム向けの報道。対象は日本で働く外国人材で、具体的な分野や開始時期は示されていない。 外国人材 nhật bản lao động ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZlh6aWo1QjB5dUU4NndFcGNGaWhtZklwRUpMZ2toV0xaa2hNXzJSc09FSmlCdEtmNmtwYXdDTnM5ZTllQUt3WjhYRzBLQ2twOEZVUFhoZ2FVX3ZDVGZYSjlwSzJTdHZkOGY1bDAxd0llWUU2YXpnZUtveDRfVFhuQ0dSSEt4STY1?oc=5" target="_blank" rel="noopener noreferrer">Nhật Bản mở rộng phạm vi công việc cho lao động nước ngoài</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>日本が外国人労働者の就労できる業務の範囲を広げるという、ベトナム向けの報道。対象は日本で働く外国人材で、具体的な分野や開始時期は示されていない。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-visa">ニュース（外国人・ビザ）</span>
+    <span class="badge country">ベトナム</span>
+    <span class="badge">スコア 7</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: Vietnam: Japan workers / 公開日: 2026-12-16 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">外国人材</span><span class="tag">Nhật Bản</span><span class="tag">lao động</span></div>
+  <p class="summary">日本語概要: ベトナム発の日本就労・外国人材関連情報です。 / 原文抜粋: Nhật Bản mở rộng phạm vi công việc cho lao động nước ngoài Nhật Bản mở rộng phạm vi công …</p>
+  
+  <p class="summary">次アクション: 制度変更が学校・受入機関の日本語教育ニーズに与える影響を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 在留資格や外国人材受入れ要件の変化に合わせ、学校・受入機関向けに来日前学習と日本語力確認の仕組みとして訴求できます。</p>
+  
+</article>
+</div><div class="section-head"><h2 class="section-title"><span class="section-dot cat-other"></span>その他</h2><span class="count">3件</span></div>
+<div class="list">
+<article class="cat-other" data-category="その他" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="true" data-dead="false" data-text="神田外語大学 × f-rei『グローバル・コミュニティ・プロジェクト』 1月8日(金) 外国人住民の受入環境改善に向け学生が成果発表 ～福島県浜通りの自治体関係者と外国人対応シミュレーションも～ google news: 外国人材 補助金 自治体  その他 掲載元: digital pr platform 神田外語大学とf-reiによる「グローバル・コミュニティ・プロジェクト」で、学生が外国人住民の受入環境改善に向けた成果を1月8日(金)に発表する。福島県浜通りの自治体関係者と外国人対応シミュレーションも行われる。 自治体 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiQ0FVX3lxTE1zQUM3Nm9nQkItRUJKaVNmQ1ZiVnkxSVVzQW1HUnFGdUtDOUI2V0lGNFp0RWl2R3dOSDZvOEk3cG5pZDg?oc=5" target="_blank" rel="noopener noreferrer">神田外語大学 × F-REI『グローバル・コミュニティ・プロジェクト』 1月8日(金) 外国人住民の受入環境改善に向け学生が成果発表 ～福島県浜通りの自治体関係者と外国人対応シミュレーションも～</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>神田外語大学とF-REIによる「グローバル・コミュニティ・プロジェクト」で、学生が外国人住民の受入環境改善に向けた成果を1月8日(金)に発表する。福島県浜通りの自治体関係者と外国人対応シミュレーションも行われる。</p>
+  <div class="row">
+    
+    <span class="badge new">新鮮ニュース</span>
+    <span class="badge cat-other">その他</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 外国人材 補助金 自治体 / 公開日: 2026-12-18 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">自治体</span></div>
+  <p class="summary">掲載元: Digital PR Platform</p>
+  
+  <p class="summary">次アクション: 営業先候補、担当部署、導入打診の切り口を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 自治体、国際交流協会、学校法人、受入機関へのヒアリング候補として記録し、個別提案や実証導入の打診先にできます。</p>
+  
+</article>
+
+
+<article class="cat-other" data-category="その他" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="「にほんごリゲル」、掲載問題が126テーマ・1,007問に。困ったときガイドと、学校・自治体向け案内ページを公開 google news: 自治体 日本語教室 補助金  その他 掲載元: pr times 日本語学習教材「にほんごリゲル」の掲載問題が126テーマ・1,007問に拡充された。あわせて、困ったときガイドと、学校・自治体向けの案内ページが公開された。 自治体 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9PMzFyaHM1NTRtaFFaME5BbFNjZ29QMWtPdlE0ZHE4dGk3dTYyQm4zWS1zcTVtdWdNX0JjellfNEJjYnhKdk92WEdxc2dxUTNIazFhd1NkemFBR19wY2lNZ1JLNGQyVThIcFE?oc=5" target="_blank" rel="noopener noreferrer">「にほんごリゲル」、掲載問題が126テーマ・1,007問に。困ったときガイドと、学校・自治体向け案内ページを公開</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>日本語学習教材「にほんごリゲル」の掲載問題が126テーマ・1,007問に拡充された。あわせて、困ったときガイドと、学校・自治体向けの案内ページが公開された。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-other">その他</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 自治体 日本語教室 補助金 / 公開日: 2026-12-10 / ページ反映日: 2026-12-11</p>
+  <div><span class="tag">自治体</span></div>
+  <p class="summary">掲載元: PR TIMES</p>
+  
+  <p class="summary">次アクション: 営業先候補、担当部署、導入打診の切り口を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 自治体、国際交流協会、学校法人、受入機関へのヒアリング候補として記録し、個別提案や実証導入の打診先にできます。</p>
+  
+</article>
+
+
+<article class="cat-other" data-category="その他" data-deadline="false" data-urgent="false" data-expired="false" data-expired-old="false" data-new="false" data-dead="false" data-text="豊橋市、災害時の外国人支援講座 「wellbe design」篠原さんが自治体職員らに講演 google news: 外国人材 補助金 自治体  その他 掲載元: 東愛知新聞社 豊橋市が自治体職員らを対象に、災害時の外国人支援をテーマとした講座を開き、「wellbe design」の篠原さんが講演した。 自治体 ">
+  <p class="title"><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTFBHa3pHM2FCU3hWU1l1cThvczVMdWs5VWxIakIyZWpUbHphazl5Ym9Bc2t5T01NaVhiakJtVVVocjdyV1RCQ1dSandfZFBFRVlxMFNGNXc0QWZxQXdZ?oc=5" target="_blank" rel="noopener noreferrer">豊橋市、災害時の外国人支援講座 「Wellbe Design」篠原さんが自治体職員らに講演</a></p>
+  <p class="ai-summary"><span class="ai-label">AI要約</span>豊橋市が自治体職員らを対象に、災害時の外国人支援をテーマとした講座を開き、「Wellbe Design」の篠原さんが講演した。</p>
+  <div class="row">
+    
+    
+    <span class="badge cat-other">その他</span>
+    
+    <span class="badge">スコア 3</span>
+    <span class="badge">締切未検出</span>
+    
+    <span class="badge rel-mid">AI関連度 中</span>
+  </div>
+  <p class="item-meta">出典: Google News: 外国人材 補助金 自治体 / 公開日: 2026-12-08 / ページ反映日: 2026-12-19</p>
+  <div><span class="tag">自治体</span></div>
+  <p class="summary">掲載元: 東愛知新聞社</p>
+  
+  <p class="summary">次アクション: 営業先候補、担当部署、導入打診の切り口を確認</p>
+  <p class="angle">Nihongo Catch! 提案切り口: 自治体、国際交流協会、学校法人、受入機関へのヒアリング候補として記録し、個別提案や実証導入の打診先にできます。</p>
+  
+</article>
+</div>
+    <footer>
+      <p>収集ヘルス（2026-12-19 10:56）: 取得2316件 / 収集エラー2件 / 取得0件の巡回ページ3件</p>
+<ul class="health-problems"><li>エラー: Page source failed: ベトナム DOLAB-JICA 特定技能情報: Failed to fetch https://vieclamngoainuoc.dolab.gov.vn/loai-hinh/SSW: timed out</li><li>エラー: Page source failed: 愛知県 日本語教育補助金: HTTP 403 while fetching https://www.pref.aichi.jp/soshiki/tabunka/nihongo-hojyo.html</li><li>取得0件: ベトナム DOLAB-JICA 特定技能情報（ページ構造変化・移転の可能性）</li><li>取得0件: 愛知県 日本語教育補助金（ページ構造変化・移転の可能性）</li><li>取得0件: 岐阜県 日本語教育（ページ構造変化・移転の可能性）</li></ul>
+      <p>収集は毎朝8時に自動実行。今すぐ収集し直したい場合は
+        <a href="https://github.com/hitomiusausa/nihongogogo/actions/workflows/daily-update.yml" target="_blank" rel="noopener noreferrer">GitHub Actionsのページ</a>
+        から「Run workflow」を実行してください（リポジトリ権限が必要）。</p>
+      <p>Semiosis株式会社 / Nihongo Catch! の販促・運用資金探索用に自動生成。</p>
+    </footer>
+  </main>
+  <script>
+    const search = document.querySelector("#search");
+    const filters = Array.from(document.querySelectorAll(".filter[data-filter]"));
+    const irrelevantToggle = document.querySelector("#show-irrelevant");
+    const cards = Array.from(document.querySelectorAll("article[data-text]"));
+    let activeFilter = "all";
+    let showIrrelevant = false;
+
+    function applyFilters() {
+      const query = search.value.trim().toLowerCase();
+      for (const card of cards) {
+        const textMatch = !query || card.dataset.text.includes(query);
+        const filterMatch =
+          activeFilter === "all" ||
+          card.dataset.category === activeFilter ||
+          (activeFilter === "new" && card.dataset.new === "true") ||
+          (activeFilter === "deadline" && card.dataset.deadline === "true") ||
+          (activeFilter === "urgent" && card.dataset.urgent === "true") ||
+          (activeFilter === "expired" && card.dataset.expired === "true");
+        const defaultHidden =
+          (card.dataset.expiredOld === "true" && activeFilter !== "expired") ||
+          (card.dataset.aiIrrelevant === "true" && !showIrrelevant);
+        card.hidden = !(textMatch && filterMatch) || defaultHidden;
+      }
+    }
+
+    // 手動更新: キャッシュを避けて最新の公開データを読み込み直す
+    document.querySelector("#reload").addEventListener("click", () => {
+      const url = new URL(location.href);
+      url.searchParams.set("refresh", Date.now().toString());
+      location.replace(url.toString());
+    });
+
+    search.addEventListener("input", applyFilters);
+    if (irrelevantToggle) {
+      irrelevantToggle.addEventListener("click", () => {
+        showIrrelevant = !showIrrelevant;
+        irrelevantToggle.classList.toggle("active", showIrrelevant);
+        irrelevantToggle.setAttribute("aria-pressed", String(showIrrelevant));
+        applyFilters();
+      });
+    }
+    for (const button of filters) {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach((item) => item.classList.toggle("active", item === button));
+        applyFilters();
+      });
+    }
+  </script>
+</body>
+</html>
